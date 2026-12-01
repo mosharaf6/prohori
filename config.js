@@ -1,5 +1,5 @@
 /* ============================================================
-   Prohori — config.js (v2)
+   Prohori — config.js (v3)
    Single source of truth for NUMBERS and facts only.
    All visible words live in i18n.js (one dictionary, BN + EN).
    Change the values below and the whole site updates.
@@ -11,7 +11,7 @@ window.PROHORI_CONFIG = {
   brandNameBangla: "প্রহরী",
   location: "Sylhet, Bangladesh",
   owner: "Mosharaf (Mo)",
-  ownerRole: "SUST Mechanical Engineering graduate · Founder, Delta Vix",
+  ownerRole: "Mechanical Engineering Graduate, SUST",
 
   // WhatsApp — Prohori WhatsApp Business number, supplied 2026-12-01.
   // International format (no +). Display format: 01837-879515.
@@ -20,7 +20,7 @@ window.PROHORI_CONFIG = {
 
   // Default message a visitor sends from the main CTA buttons.
   whatsappDefaultMessage:
-    "Assalamu Alaikum, ami Prohori theke bolchi — amar business-er jonno 45-second filter ta dekhte chai.",
+    "আসসালামু আলাইকুম, আমি প্রহরী সম্পর্কে জানতে চাই — আমার ব্যবসার জন্য ৪৫ সেকেন্ডের ফিল্টারটি দেখতে চাই।",
 
   // Pricing — real offer from the Dec 1-3, 2026 validation brief.
   pricing: {
@@ -31,7 +31,7 @@ window.PROHORI_CONFIG = {
   },
 
   // UK 28-day funds rule — GOV.UK figures from 30 Nov 2026.
-  // Do NOT use the stale £1,483 / £1,136 figures.
+  // Do NOT use the old pre-30-Nov-2026 figures.
   ukFunds: { londonPerMonthGbp: 1570, outsideLondonPerMonthGbp: 1203, months: 9, heldDays: 28 },
 
   // Study-abroad first-year budget guidance (tuition + living, BDT lakh)
