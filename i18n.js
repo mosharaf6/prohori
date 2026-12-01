@@ -1,244 +1,234 @@
 /* ============================================================
-   Prohori — i18n.js (v2)
-   THE single dictionary for every visible string, Bengali + English.
-   Bengali (bn) is the default. English (en) mirrors every key.
-   Filter questions, options, verdicts and labs copy all live here —
-   config.js holds only numbers/facts (phone, pricing, thresholds).
+   Prohori — i18n.js (v3)
+   THE single dictionary for every visible string.
+   Bengali (bn) is the default, written in real Bengali script
+   (বাংলা) — no Romanized Banglish sentences. English (en)
+   mirrors every key. Filter screens, options, verdicts and
+   labs copy all live here — config.js holds only numbers/facts.
    ============================================================ */
 
 window.PROHORI_I18N = {
 bn: {
   meta: {
-    title: "Prohori — Sylhet-er agency o clinic-er jonno eligibility filter",
-    description: "Prohori — Sylhet-er study-abroad agency ar dental clinic-er jonno 45-second-er eligibility filter. Shudhu serious lead WhatsApp-e ashe.",
+    title: "প্রহরী — সিলেটের এজেন্সি ও ক্লিনিকের জন্য লিড ফিল্টার",
+    description: "প্রহরী — সিলেটের স্টাডি অ্যাব্রড এজেন্সি ও ডেন্টাল ক্লিনিকের জন্য ৪৫ সেকেন্ডের যোগ্যতা ফিল্টার। শুধু সিরিয়াস লিড WhatsApp-এ আসে।",
   },
-  nav: { how: "Kivabe kaaj kore", filters: "Filter", pricing: "Daam", labs: "Labs", home: "Home" },
-  cta: { check: "Ami ki joggo? Check koren", wa: "WhatsApp-e kotha bolun", waSend: "WhatsApp-e pathan", waContinue: "WhatsApp-e continue koren" },
+  nav: { how: "কীভাবে কাজ করে", demo: "ডেমো", pricing: "মূল্য", labs: "ল্যাব", home: "হোম" },
+  cta: { demo: "লাইভ ডেমো দেখুন", wa: "WhatsApp-এ কথা বলুন", waSend: "WhatsApp-এ পাঠান" },
   hero: {
-    badge: "Sylhet · Study Abroad o Dental Clinic",
-    title: "Non-serious message filter koren, serious lead paben.",
-    titleHtml: "Non-serious message filter koren, <span class=\"hl\">serious lead paben.</span>",
-    lead: "45 second-er ekta filter. Prospect nijer joggota check kore — shudhu qualified lead-ta apnar WhatsApp-e ashe, guchano summary shoho.",
-    note: "৳8,000 one-time · 24 ghontay live · live na hole ৳3,000 advance full refund",
+    badge: "সিলেট · স্টাডি অ্যাব্রড ও ডেন্টাল ক্লিনিক",
+    title: "অপ্রয়োজনীয় মেসেজ ফিল্টার করুন, সিরিয়াস লিড পান।",
+    titleHtml: "অপ্রয়োজনীয় মেসেজ ফিল্টার করুন, <span class=\"hl\">সিরিয়াস লিড পান।</span>",
+    lead: "৪৫ সেকেন্ডের একটি ফিল্টার। আগ্রহী ব্যক্তি নিজেই তার যোগ্যতা যাচাই করেন — শুধু যোগ্য লিডটি আপনার WhatsApp-এ আসে, গোছানো সারাংশসহ।",
+    note: "৳৮,০০০ এককালীন · ২৪ ঘণ্টায় লাইভ · লাইভ না হলে ৳৩,০০০ অগ্রিম সম্পূর্ণ ফেরত",
   },
   problem: {
-    eyebrow: "Somossa ta ki",
-    title: "Apnar inbox-e protidin eki golpo",
-    lead: "Sylhet-er agency ar clinic-er sathe kotha bole amra ja shunechi — kono boro dabi na, shudhu ja protidin hoy.",
+    eyebrow: "সমস্যাটা কী",
+    title: "আপনার ইনবক্সে প্রতিদিন একই গল্প",
+    lead: "Facebook ও WhatsApp-এ প্রতিদিন একই ধরনের মেসেজ আসে — বেশিরভাগই এমন মানুষের কাছ থেকে, যাঁরা আসলে প্রস্তুত নন।",
     cards: [
-      { t: "“Price koto?” — bar bar", d: "Facebook/WhatsApp-e eki proshno ashtei thake. Uttor dite dite ashol serious manush-er message niche chole jay." },
-      { t: "Joggo na, tobu knock", d: "GPA, IELTS ba 28 din-er bank fund match kore na — emon onek student-o knock dey. Team-er somoy jay, conversion bare na." },
-      { t: "Shukrobar / rat-e lead haray", d: "Office bondho thakle ba rat-e keu reply dite pare na. Serious manush-ta tokhon onno kothao chole jay." },
+      { t: "“দাম কত?” — বারবার", d: "Facebook ও WhatsApp-এ একই প্রশ্ন আসতেই থাকে। এর উত্তর দিতে দিতে সিরিয়াস মানুষের মেসেজ নিচে চলে যায়।" },
+      { t: "যোগ্য নন, তবুও নক করেন", d: "GPA, IELTS বা ২৮ দিনের ব্যাংক ফান্ড মেলে না — এমন অনেক শিক্ষার্থীও নক করেন। দলের সময় যায়, বিক্রি বাড়ে না।" },
+      { t: "শুক্রবার ও রাতে লিড হারিয়ে যায়", d: "অফিস বন্ধ থাকলে বা রাতে কেউ উত্তর দিতে পারে না। সিরিয়াস মানুষটি তখন অন্য কোথাও চলে যান।" },
     ],
-    close: "Prohori-r kaj shudhu ekta: filter-ta agei bosano. Je ashol-e ready, shudhu shei ashe apnar kache — guchano obosthay.",
+    close: "প্রহরীর কাজ একটাই: ফিল্টারটি আগেই বসানো। যিনি আসলেই প্রস্তুত, শুধু তিনিই আপনার কাছে আসেন — গোছানো অবস্থায়।",
   },
   how: {
-    eyebrow: "Kivabe kaaj kore",
-    title: "3 step. Kono app install na. Kono monthly fee na.",
+    eyebrow: "কীভাবে কাজ করে",
+    title: "৩টি ধাপ। কোনো অ্যাপ ইনস্টল নয়। কোনো মাসিক ফি নয়।",
     steps: [
-      { t: "Prospect 45 second-e filter dey", d: "Apnar Facebook page ba WhatsApp-er link-e click kore student/patient koyekta chhoto proshner uttor dey — Bangla ba English-e, phone thekei." },
-      { t: "Shudhu qualified summary ashe", d: "Filter shesh hole ekta pre-filled WhatsApp message toiri hoy — naam, GPA/IELTS/bank fund, ba treatment/urgency/slot — shob ek sathe." },
-      { t: "Apni shudhu serious der reply den", d: "Inbox-e ashe shudhu tara, jader sathe kotha bola worth it. Team-er somoy bache, serious lead ar haray na." },
+      { t: "আগ্রহী ব্যক্তি ৪৫ সেকেন্ডে ফিল্টার দেন", d: "আপনার Facebook পেজ বা WhatsApp-এর লিংকে ক্লিক করে শিক্ষার্থী বা রোগী কয়েকটি ছোট প্রশ্নের উত্তর দেন — বাংলা বা English-এ, ফোন থেকেই।" },
+      { t: "শুধু যোগ্য সারাংশ আসে", d: "ফিল্টার শেষ হলে একটি তৈরি WhatsApp মেসেজ হয় — নাম, GPA / IELTS / ব্যাংক ফান্ড, অথবা ট্রিটমেন্ট / জরুরি অবস্থা / সময় — সব একসাথে।" },
+      { t: "আপনি শুধু সিরিয়াসদের উত্তর দেন", d: "ইনবক্সে আসেন শুধু তাঁরা, যাঁদের সঙ্গে কথা বলা সত্যিই কাজের। দলের সময় বাঁচে, সিরিয়াস লিড আর হারায় না।" },
     ],
   },
-  filtersIntro: {
-    eyebrow: "Dui ta filter",
-    title: "Apnar business onujayi ekta filter",
-    lead: "Dutoi mobile-first, Bangla/English, ar apnar logo, naam ar WhatsApp number diye branded hoy.",
+  demoIntro: {
+    eyebrow: "লাইভ ডেমো",
+    title: "নিজেই দেখুন — এভাবেই ফিল্টারটি কাজ করে",
+    lead: "নিচে আপনার গ্রাহকদের জন্য তৈরি ফিল্টারের ডেমো আছে। একটি ট্যাব বেছে নিন, কয়েকটি প্রশ্নের উত্তর দিন, আর দেখুন শেষে WhatsApp-এ কী সারাংশ যায়।",
+    buyerNote: "এই ডেমোটি আপনার গ্রাহকদের জন্য — দেখুন, তাঁরা কীভাবে ফিল্টারটি ব্যবহার করবেন।",
+    studyTab: "স্টাডি অ্যাব্রড ডেমো",
+    dentalTab: "ডেন্টাল ক্লিনিক ডেমো",
   },
   common: {
-    back: "Pichone", next: "Porer step", startOver: "Abar shuru koren", reset: "Reset koren",
-    stepOf: "Step {n} / 3", sample: "Sample profile diye try koren", demoNote: "DEMO — sample data. Apnar uttor ekhane pathano hoy na.",
-    demoWaNote: "Eta ekta demo. Apnar uttor pathano hoy ni. Asli filter-ta home page-e use koren.",
-    useReal: "Asli filter-ta ekhane use koren", required: "Uttor dite hobe",
-    nameLabel: "Apnar naam", namePh: "Jemon: Rafi Ahmed",
-    waLabel: "WhatsApp number", waPh: "Jemon: 01712-345678",
-    optin: "Prohori amar enquiry niye WhatsApp-e message dite parbe.",
-    waHow: "Button-e click korle WhatsApp khulbe, apnar uttor age thekei lekha thakbe — apni Send chapben. Kono message apnar chap chara jabe na.",
-    optional: "optional",
+    back: "← পেছনে", continue: "এগিয়ে যান", startOver: "আবার শুরু করুন", reset: "আবার শুরু করুন",
+    stepOf: "ধাপ {n} / {total}", sample: "নমুনা প্রোফাইল দিয়ে চেষ্টা করুন",
+    demoNote: "ডেমো — নমুনা তথ্য। আপনার উত্তর এখানে পাঠানো হয় না।",
+    demoWaNote: "এটি একটি ডেমো। আপনার উত্তর পাঠানো হয়নি। আসল ফিল্টারটি হোম পেজে ব্যবহার করুন।",
+    useReal: "আসল ফিল্টারটি এখানে ব্যবহার করুন", required: "উত্তর দিতে হবে",
+    nameLabel: "আপনার নাম", namePh: "যেমন: রাফি আহমেদ",
+    waLabel: "WhatsApp নম্বর", waPh: "যেমন: 01712-345678",
+    optin: "প্রহরী আমার আবেদন নিয়ে WhatsApp-এ মেসেজ করতে পারবে।",
+    waHow: "বোতামে ক্লিক করলে WhatsApp খুলবে, আপনার উত্তর আগেই লেখা থাকবে — আপনি শুধু Send চাপবেন। আপনার চাপ ছাড়া কোনো মেসেজ যাবে না।",
+    optional: "ঐচ্ছিক", change: "বদলান",
   },
   study: {
-    tag: "Study Abroad / IELTS Agency",
-    title: "Eligibility Filter",
-    lead: "Student 45 second-e bujhe jay — se ki ashol-e apply korar moto obosthay ase, naki age IELTS ba bank fund ready korte hobe.",
-    steps: [
-      { title: "Apnar lokkho", questions: [
-        { id: "level", label: "Kon level-e porte chan?", options: [
-          { v: "bachelor", t: "Bachelor's (HSC-r por)" }, { v: "masters", t: "Master's" },
-          { v: "diploma", t: "Diploma" }, { v: "foundation", t: "Foundation" }, { v: "phd", t: "PhD" } ] },
-        { id: "destination", label: "Kothay jete chan?", options: [
+    tag: "স্টাডি অ্যাব্রড / IELTS এজেন্সি",
+    title: "যোগ্যতা ফিল্টার",
+    lead: "শিক্ষার্থী ৪৫ সেকেন্ডে বুঝে যান — তিনি কি আসলেই আবেদন করার মতো অবস্থায় আছেন, নাকি আগে IELTS বা ব্যাংক ফান্ড প্রস্তুত করতে হবে।",
+    screens: [
+      { title: "আপনার গন্তব্য", questions: [
+        { id: "destination", label: "কোন দেশে যেতে চান?", options: [
           { v: "uk", t: "UK" }, { v: "canada", t: "Canada" }, { v: "usa", t: "USA" },
           { v: "australia", t: "Australia" }, { v: "malaysia", t: "Malaysia" },
-          { v: "europe", t: "Europe" }, { v: "unsure", t: "Ekhono thik korini" } ] },
-        { id: "subject", label: "Kon subject-e porte chan?", options: [
-          { v: "business", t: "Business" }, { v: "engineering", t: "Engineering / IT" },
-          { v: "health", t: "Health / Nursing" }, { v: "law", t: "Law" },
-          { v: "arts", t: "Arts / Design" }, { v: "other", t: "Onno kichu" } ] },
+          { v: "europe", t: "Europe" }, { v: "unsure", t: "এখনো ঠিক করিনি" } ] },
       ]},
-      { title: "Apni ki joggo?", questions: [
-        { id: "academic", label: "Apnar shesh result koto?", branchBy: "level", optionsByLevel: {
-          bachelor: [ { v: "gpa50", t: "HSC GPA 5.0" }, { v: "gpa45", t: "HSC GPA 4.5 – 4.99" }, { v: "gpa40", t: "HSC GPA 4.0 – 4.49" }, { v: "gpa35", t: "HSC GPA 3.5 – 3.99" }, { v: "gpaBelow35", t: "HSC GPA 3.5-er kom" } ],
-          masters: [ { v: "cgpa35", t: "Bachelor CGPA 3.5+" }, { v: "cgpa30", t: "Bachelor CGPA 3.0 – 3.49" }, { v: "cgpa275", t: "Bachelor CGPA 2.75 – 2.99" }, { v: "cgpaBelow275", t: "Bachelor CGPA 2.75-er kom" } ],
-          phd: [ { v: "cgpa35", t: "Bachelor/Master CGPA 3.5+" }, { v: "cgpa30", t: "Bachelor/Master CGPA 3.0 – 3.49" }, { v: "cgpa275", t: "Bachelor/Master CGPA 2.75 – 2.99" }, { v: "cgpaBelow275", t: "Bachelor/Master CGPA 2.75-er kom" } ],
-          _default: [ { v: "gpa50", t: "HSC GPA 5.0" }, { v: "gpa45", t: "HSC GPA 4.5 – 4.99" }, { v: "gpa40", t: "HSC GPA 4.0 – 4.49" }, { v: "gpa35", t: "HSC GPA 3.5 – 3.99" }, { v: "gpaBelow35", t: "HSC GPA 3.5-er kom" } ] } },
-        { id: "english", label: "English test-er ki obostha?", options: [
-          { v: "ielts65", t: "IELTS 6.5+" }, { v: "ielts60", t: "IELTS 6.0" }, { v: "ielts55", t: "IELTS 5.5" },
-          { v: "ieltsBelow55", t: "IELTS 5.5-er kom" }, { v: "notTaken", t: "Ekhono test deini" },
-          { v: "moi", t: "MOI letter ase" }, { v: "pte", t: "PTE" }, { v: "toefl", t: "TOEFL" }, { v: "duolingo", t: "Duolingo" } ] },
-        { id: "gap", label: "Shesh exam-er por gap ase ki?", options: [
-          { v: "none", t: "Kono gap nai" }, { v: "lt1", t: "1 bochhor-er kom" }, { v: "1to2", t: "1 – 2 bochhor" },
-          { v: "3to5", t: "3 – 5 bochhor" }, { v: "5plus", t: "5 bochhor-er beshi" } ] },
-        { id: "gapWhat", label: "Gap-er somoy ki korechen?", showIf: { id: "gap", not: "none" }, options: [
-          { v: "workRelevant", t: "Kaj — subject-er sathe mil ase" }, { v: "workOther", t: "Kaj — onno kichu" },
-          { v: "ieltsPrep", t: "IELTS preparation" }, { v: "family", t: "Family-r karone" }, { v: "nothing", t: "Ekhono kichu korini" } ] },
-        { id: "budget", label: "Proti bochhor koto budget? (tuition + living)", options: [
-          { v: "under15", t: "৳15 lakh-er kom" }, { v: "15to30", t: "৳15 – 30 lakh" }, { v: "30to45", t: "৳30 – 45 lakh" },
-          { v: "45to60", t: "৳45 – 60 lakh" }, { v: "60plus", t: "৳60 lakh+" }, { v: "unsure", t: "Janina — koto lagbe?" } ] },
-        { id: "funding", label: "Ke khoroch dibe, ar taka ki bank-e 28 din dhore ase?", hint: "UK visa-r niyom: taka kompokkhe 28 din bank-e thakte hobe.", options: [
-          { v: "held28", t: "Family/self — 28+ din dhore bank-e ase" }, { v: "not28", t: "Family/self — ekhono 28 din hoy ni" },
-          { v: "loan", t: "Bank loan approved" }, { v: "sponsor", t: "Sponsor dibe" }, { v: "unsure", t: "Ekhono janina" } ] },
+      { title: "পড়াশোনার লেভেল", questions: [
+        { id: "level", label: "কোন লেভেলে পড়তে চান?", options: [
+          { v: "bachelor", t: "Bachelor's (HSC-এর পর)" }, { v: "masters", t: "Master's" },
+          { v: "diploma", t: "Diploma" }, { v: "foundation", t: "Foundation" }, { v: "phd", t: "PhD" } ] },
       ]},
-      { title: "Kokhon, ar apnar porichoy", questions: [
-        { id: "intake", label: "Kon intake-e jete chan?", options: [
-          { v: "sep2027", t: "September 2027" }, { v: "jan2028", t: "January 2028" },
-          { v: "sep2028", t: "September 2028" }, { v: "asap", t: "Joto taratari somvob" }, { v: "unsure", t: "Ekhono thik korini" } ] },
-        { id: "refusal", label: "Age kokhono visa apply kore refuse hoyechen?", optional: true, options: [
-          { v: "no", t: "Na" }, { v: "yes", t: "Ha — age refuse hoyechi" }, { v: "preferNot", t: "Bolte chai na" } ] },
+      { title: "রেজাল্ট ও গ্যাপ", questions: [
+        { id: "academic", label: "আপনার শেষ রেজাল্ট কত?", branchBy: "level", optionsByLevel: {
+          bachelor: [ { v: "gpa50", t: "HSC GPA ৫.০" }, { v: "gpa45", t: "HSC GPA ৪.৫ – ৪.৯৯" }, { v: "gpa40", t: "HSC GPA ৪.০ – ৪.৪৯" }, { v: "gpa35", t: "HSC GPA ৩.৫ – ৩.৯৯" }, { v: "gpaBelow35", t: "HSC GPA ৩.৫-এর কম" } ],
+          masters: [ { v: "cgpa35", t: "Bachelor CGPA ৩.৫+" }, { v: "cgpa30", t: "Bachelor CGPA ৩.০ – ৩.৪৯" }, { v: "cgpa275", t: "Bachelor CGPA ২.৭৫ – ২.৯৯" }, { v: "cgpaBelow275", t: "Bachelor CGPA ২.৭৫-এর কম" } ],
+          phd: [ { v: "cgpa35", t: "Bachelor / Master CGPA ৩.৫+" }, { v: "cgpa30", t: "Bachelor / Master CGPA ৩.০ – ৩.৪৯" }, { v: "cgpa275", t: "Bachelor / Master CGPA ২.৭৫ – ২.৯৯" }, { v: "cgpaBelow275", t: "Bachelor / Master CGPA ২.৭৫-এর কম" } ],
+          _default: [ { v: "gpa50", t: "HSC GPA ৫.০" }, { v: "gpa45", t: "HSC GPA ৪.৫ – ৪.৯৯" }, { v: "gpa40", t: "HSC GPA ৪.০ – ৪.৪৯" }, { v: "gpa35", t: "HSC GPA ৩.৫ – ৩.৯৯" }, { v: "gpaBelow35", t: "HSC GPA ৩.৫-এর কম" } ] } },
+        { id: "gap", label: "শেষ পরীক্ষার পর গ্যাপ আছে কি?", options: [
+          { v: "none", t: "কোনো গ্যাপ নেই" }, { v: "lt1", t: "১ বছরের কম" }, { v: "1to2", t: "১ – ২ বছর" },
+          { v: "3to5", t: "৩ – ৫ বছর" }, { v: "5plus", t: "৫ বছরের বেশি" } ] },
+        { id: "gapWhat", label: "গ্যাপের সময় কী করেছেন?", showIf: { id: "gap", not: "none" }, options: [
+          { v: "workRelevant", t: "কাজ — বিষয়ের সঙ্গে মিল আছে" }, { v: "workOther", t: "কাজ — অন্য কিছু" },
+          { v: "ieltsPrep", t: "IELTS প্রস্তুতি" }, { v: "family", t: "পারিবারিক কারণে" }, { v: "nothing", t: "এখনো কিছু করিনি" } ] },
       ]},
+      { title: "English টেস্ট", questions: [
+        { id: "english", label: "English টেস্টের কী অবস্থা?", options: [
+          { v: "ielts65", t: "IELTS ৬.৫+" }, { v: "ielts60", t: "IELTS ৬.০" }, { v: "ielts55", t: "IELTS ৫.৫" },
+          { v: "ieltsBelow55", t: "IELTS ৫.৫-এর কম" }, { v: "notTaken", t: "এখনো টেস্ট দিইনি" },
+          { v: "moi", t: "MOI লেটার আছে" }, { v: "pte", t: "PTE" }, { v: "toefl", t: "TOEFL" }, { v: "duolingo", t: "Duolingo" } ] },
+      ]},
+      { title: "বাজেট ও ফান্ড", questions: [
+        { id: "budget", label: "প্রতি বছর কত বাজেট? (টিউশন + থাকা-খাওয়া)", options: [
+          { v: "under15", t: "৳১৫ লাখের কম" }, { v: "15to30", t: "৳১৫ – ৩০ লাখ" }, { v: "30to45", t: "৳৩০ – ৪৫ লাখ" },
+          { v: "45to60", t: "৳৪৫ – ৬০ লাখ" }, { v: "60plus", t: "৳৬০ লাখ+" }, { v: "unsure", t: "জানি না — কত লাগবে?" } ] },
+        { id: "funding", label: "খরচ কে দেবে, আর টাকা কি ব্যাংকে ২৮ দিন ধরে আছে?", hint: "UK ভিসার নিয়ম: টাকা কমপক্ষে ২৮ দিন ব্যাংকে থাকতে হবে।", options: [
+          { v: "held28", t: "পরিবার / নিজে — ২৮+ দিন ধরে ব্যাংকে আছে" }, { v: "not28", t: "পরিবার / নিজে — এখনো ২৮ দিন হয়নি" },
+          { v: "loan", t: "ব্যাংক লোন অনুমোদিত" }, { v: "sponsor", t: "স্পনসর দেবে" }, { v: "unsure", t: "এখনো জানি না" } ] },
+      ]},
+      { title: "শেষ ধাপ — আপনার পরিচয়", contact: true, questions: [] },
     ],
-    areas: { academic: "Academic", english: "English", funds: "Funds" },
+    areas: { academic: "একাডেমিক", english: "English", funds: "ফান্ড" },
     verdicts: {
-      qualified: { title: "Qualified — kotha bolar moto", next: "Porer step: WhatsApp-e apnar summary pathan. Agency 24 ghontar moddhe reply dibe — intake ar document-er list niye." },
-      needsMore: { title: "Aro kichu lagbe — tobu kotha bola jay", next: "Porer step: WhatsApp-e pathan. Counsellor bolbe thik kon jayga-ta thik korte hobe — IELTS, fund, na destination." },
-      notReady: { title: "Ekhono ready na — tobu rasta ase", next: "Porer step: WhatsApp-e pathan. Foundation, kom khoroch-er destination, ba IELTS/fund-er plan — counsellor ekta rasta dibe. Eta shesh na." },
+      qualified: { title: "যোগ্য — কথা বলার মতো", next: "পরের ধাপ: WhatsApp-এ আপনার সারাংশ পাঠান। এজেন্সি ২৪ ঘণ্টার মধ্যে উত্তর দেবে — ইনটেক ও ডকুমেন্টের তালিকা নিয়ে।" },
+      needsMore: { title: "আরও কিছু লাগবে — তবুও কথা বলা যায়", next: "পরের ধাপ: WhatsApp-এ পাঠান। কাউন্সেলর বলবেন ঠিক কোন জায়গাটি ঠিক করতে হবে — IELTS, ফান্ড, নাকি গন্তব্য।" },
+      notReady: { title: "এখনো প্রস্তুত নন — তবুও পথ আছে", next: "পরের ধাপ: WhatsApp-এ পাঠান। Foundation, কম খরচের গন্তব্য, বা IELTS / ফান্ডের পরিকল্পনা — কাউন্সেলর একটি পথ দেখাবেন। এটাই শেষ নয়।" },
     },
     reasons: {
-      academicPass: "Result ei level-er jonno thik ase.", academicSoft: "Result-ta borderline — foundation ba onno option dekhte hobe.",
-      academicHard: "Ei result diye ei level-e direct admission kothin.",
-      englishPass: "English score thik ase.", englishSoft: "English score-ta ektu kom — retake ba foundation-er plan lagbe.",
-      englishHard: "English score ei desh/level-er minimum-er niche.",
-      englishMoi: "MOI letter shob desh-e chole na — ei destination-er jonno IELTS lagte pare.",
-      englishNotTaken: "Test ekhono deya hoy ni — age test-er plan lagbe.",
-      fundsPass: "Bank fund 28 din dhore ase — visa file-er jonno thik ase.",
-      fundsSoft: "Fund ekhono 28 din hoy ni, ba budget-ta destination-er cheye kom — plan kore egote hobe.",
-      fundsHard: "Budget-ta ei destination-er jonno onek kom — kom khoroch-er destination dekhte hobe.",
-      gapSoft: "Gap 3–5 bochhor — kajer proof ar SOP diye explain korte hobe.",
-      gapHard: "Gap 5 bochhor-er beshi — Masters-er jonno relevant kajer proof chara kothin.",
+      academicPass: "রেজাল্ট এই লেভেলের জন্য ঠিক আছে।", academicSoft: "রেজাল্ট সীমান্তে আছে — Foundation বা অন্য বিকল্প দেখতে হবে।",
+      academicHard: "এই রেজাল্টে এই লেভেলে সরাসরি ভর্তি কঠিন।",
+      englishPass: "English স্কোর ঠিক আছে।", englishSoft: "English স্কোর একটু কম — আবার পরীক্ষা বা Foundation-এর পরিকল্পনা লাগবে।",
+      englishHard: "English স্কোর এই দেশ / লেভেলের ন্যূনতম মাত্রার নিচে।",
+      englishMoi: "MOI লেটার সব দেশে চলে না — এই গন্তব্যের জন্য IELTS লাগতে পারে।",
+      englishNotTaken: "টেস্ট এখনো দেওয়া হয়নি — আগে টেস্টের পরিকল্পনা লাগবে।",
+      fundsPass: "ব্যাংক ফান্ড ২৮ দিন ধরে আছে — ভিসা ফাইলের জন্য ঠিক আছে।",
+      fundsSoft: "ফান্ড এখনো ২৮ দিন হয়নি, বা বাজেট গন্তব্যের চেয়ে কম — পরিকল্পনা করে এগোতে হবে।",
+      fundsHard: "বাজেট এই গন্তব্যের জন্য অনেক কম — কম খরচের গন্তব্য দেখতে হবে।",
+      gapSoft: "গ্যাপ ৩–৫ বছর — কাজের প্রমাণ ও SOP দিয়ে ব্যাখ্যা করতে হবে।",
+      gapHard: "গ্যাপ ৫ বছরের বেশি — Master's-এর জন্য প্রাসঙ্গিক কাজের প্রমাণ ছাড়া কঠিন।",
     },
-    ukRule: "UK-er niyom (30 Nov 2026 theke): living cost London-e £1,570/month, London-er baire £1,203/month — 9 mash porjonto — ar taka 28 din bank-e thakte hobe.",
-    disclaimer: "Eta shudhu general guidance — admission ba visa-r guarantee na. Final decision university ar visa officer-er.",
+    ukRule: "UK-এর নিয়ম (৩০ নভেম্বর ২০২৬ থেকে): থাকার খরচ লন্ডনে £1,570/মাস, লন্ডনের বাইরে £1,203/মাস — ৯ মাস পর্যন্ত — আর টাকা ২৮ দিন ব্যাংকে থাকতে হবে।",
+    disclaimer: "এটি শুধু সাধারণ নির্দেশনা — ভর্তি বা ভিসার নিশ্চয়তা নয়। চূড়ান্ত সিদ্ধান্ত বিশ্ববিদ্যালয় ও ভিসা কর্মকর্তার।",
   },
   dental: {
-    tag: "Dental Clinic",
-    title: "Cost o Slot Filter",
-    lead: "Patient agei bole dey ki treatment lagbe, koto ta joruri, ar kokhon ashte parbe — apni shudhu slot ar daam confirm koren.",
-    urgentBanner: "Daan-te betha, fula, rokto, ba daant bhenge gele — form-er reply-er jonno opekkha korben na. Ekhoni WhatsApp-e call/message koren.",
-    steps: [
-      { title: "Ki lagbe, koto ta joruri", questions: [
-        { id: "patient", label: "Apni ki notun patient?", options: [
-          { v: "new", t: "Notun patient" }, { v: "existing", t: "Age eshechi" }, { v: "family", t: "Family-r karo jonno" } ] },
-        { id: "treatment", label: "Ki treatment lagbe?", options: [
-          { v: "checkup", t: "Check-up / Cleaning" }, { v: "pain", t: "Daan-te betha / somossa" }, { v: "filling", t: "Filling" },
+    tag: "ডেন্টাল ক্লিনিক",
+    title: "খরচ ও স্লট ফিল্টার",
+    lead: "রোগী আগেই বলে দেন কোন ট্রিটমেন্ট লাগবে, কতটা জরুরি, আর কখন আসতে পারবেন — আপনি শুধু স্লট ও দাম নিশ্চিত করেন।",
+    urgentBanner: "দাঁতে ব্যথা, ফোলা, রক্ত, বা দাঁত ভেঙে গেলে — ফর্মের উত্তরের জন্য অপেক্ষা করবেন না। এখনই WhatsApp-এ কল / মেসেজ করুন।",
+    screens: [
+      { title: "ট্রিটমেন্ট", questions: [
+        { id: "treatment", label: "কোন ট্রিটমেন্ট লাগবে?", options: [
+          { v: "checkup", t: "চেক-আপ / ক্লিনিং" }, { v: "pain", t: "দাঁতে ব্যথা / সমস্যা" }, { v: "filling", t: "ফিলিং" },
           { v: "rootcanal", t: "Root Canal" }, { v: "crown", t: "Crown" }, { v: "braces", t: "Braces / Aligner" },
           { v: "whitening", t: "Whitening" }, { v: "implant", t: "Implant" }, { v: "denture", t: "Denture" },
-          { v: "child", t: "Baccha-r visit" }, { v: "unsure", t: "Janina — check kore bolte hobe" } ] },
-        { id: "urgency", label: "Koto ta joruri?", options: [
-          { v: "today", t: "Aajkei / kalkei lagbe" }, { v: "fewDays", t: "Koyek din-er moddhe" },
-          { v: "twoWeeks", t: "2 soptaho-er moddhe" }, { v: "month", t: "Ei mash-e" }, { v: "flexible", t: "Jekono somoy" } ] },
-        { id: "painLevel", label: "Betha koto ta? (1 – 10)", showIf: { id: "urgency", is: "today" }, options: [
-          { v: "low", t: "1 – 3 (halka)" }, { v: "mid", t: "4 – 6 (majhari)" }, { v: "high", t: "7 – 10 (beshi)" } ] },
-        { id: "painSince", label: "Kotodin dhore betha?", showIf: { id: "urgency", is: "today" }, options: [
-          { v: "today", t: "Aajkei shuru" }, { v: "days", t: "2 – 3 din" }, { v: "week", t: "1 soptaho+" } ] },
+          { v: "child", t: "বাচ্চার ভিজিট" }, { v: "unsure", t: "জানি না — চেক করে বলতে হবে" } ] },
       ]},
-      { title: "Kokhon, kothay, age ki hoyeche", questions: [
-        { id: "days", label: "Kon din subidha? (ekadhik deya jabe)", multi: true, options: [
-          { v: "sat", t: "Shonibar" }, { v: "sun", t: "Robibar" }, { v: "mon", t: "Sombar" }, { v: "tue", t: "Mongolbar" },
-          { v: "wed", t: "Budhbar" }, { v: "thu", t: "Brihospotibar" }, { v: "fri", t: "Shukrobar" } ] },
-        { id: "time", label: "Kon somoy subidha?", options: [
-          { v: "morning", t: "Shokal (10 – 12)" }, { v: "midday", t: "Dupur (12 – 3)" },
-          { v: "afternoon", t: "Bikal (3 – 5)" }, { v: "evening", t: "Shondha (5 – 8)" } ] },
-        { id: "area", label: "Apni Sylhet-er kothay?", options: [
-          { v: "chowhatta", t: "Chowhatta" }, { v: "zindabazar", t: "Zindabazar" }, { v: "amberkhana", t: "Amberkhana" },
-          { v: "other", t: "Sylhet-er onno area" }, { v: "outside", t: "Sylhet-er baire" } ] },
-        { id: "prevTreatment", label: "Ei treatment-ta age kokhono hoyeche?", options: [
-          { v: "no", t: "Na" }, { v: "yes", t: "Ha" }, { v: "unsure", t: "Janina" } ] },
-        { id: "lastVisit", label: "Shesh kobe dentist-er kache gechen?", options: [
-          { v: "lt6", t: "6 mash-er moddhe" }, { v: "6to12", t: "6 – 12 mash age" }, { v: "1to2", t: "1 – 2 bochhor age" },
-          { v: "gt2", t: "2 bochhor-er beshi age" }, { v: "never", t: "Kokhono jai ni" } ] },
+      { title: "জরুরি অবস্থা", questions: [
+        { id: "urgency", label: "কতটা জরুরি?", options: [
+          { v: "today", t: "আজকেই / কালকেই লাগবে" }, { v: "fewDays", t: "কয়েক দিনের মধ্যে" },
+          { v: "twoWeeks", t: "২ সপ্তাহের মধ্যে" }, { v: "month", t: "এই মাসে" }, { v: "flexible", t: "যেকোনো সময়" } ] },
+        { id: "painLevel", label: "ব্যথা কতটা? (১–১০)", showIf: { id: "urgency", is: "today" }, options: [
+          { v: "low", t: "১ – ৩ (হালকা)" }, { v: "mid", t: "৪ – ৬ (মাঝারি)" }, { v: "high", t: "৭ – ১০ (বেশি)" } ] },
       ]},
-      { title: "Budget, payment, ar apnar porichoy", questions: [
-        { id: "budget", label: "Ei treatment-er jonno budget kemon?", options: [
-          { v: "under3k", t: "৳3,000-er kom" }, { v: "3to10k", t: "৳3,000 – 10,000" }, { v: "10to25k", t: "৳10,000 – 25,000" },
-          { v: "25to60k", t: "৳25,000 – 60,000" }, { v: "60plus", t: "৳60,000+" }, { v: "unsure", t: "Janina — age daam janate hobe" } ] },
-        { id: "estimate", label: "Treatment-er age likhito total cost-er estimate chai?", options: [
-          { v: "yes", t: "Ha, chai" }, { v: "no", t: "Na, dorkar nai" } ] },
-        { id: "payment", label: "Kivabe pay korben?", options: [
-          { v: "cash", t: "Cash" }, { v: "bkash", t: "bKash" }, { v: "nagad", t: "Nagad" },
-          { v: "bank", t: "Bank transfer" }, { v: "unsure", t: "Ekhono janina" } ] },
+      { title: "দিন ও সময়", questions: [
+        { id: "days", label: "কোন দিন সুবিধা? (একাধিক দেওয়া যাবে)", multi: true, chips: true, options: [
+          { v: "sat", t: "শনিবার" }, { v: "sun", t: "রবিবার" }, { v: "mon", t: "সোমবার" }, { v: "tue", t: "মঙ্গলবার" },
+          { v: "wed", t: "বুধবার" }, { v: "thu", t: "বৃহস্পতিবার" }, { v: "fri", t: "শুক্রবার" } ] },
+        { id: "time", label: "কোন সময় সুবিধা?", options: [
+          { v: "morning", t: "সকাল (১০–১২)" }, { v: "midday", t: "দুপুর (১২–৩)" },
+          { v: "afternoon", t: "বিকেল (৩–৫)" }, { v: "evening", t: "সন্ধ্যা (৫–৮)" } ] },
       ]},
+      { title: "এলাকা ও বাজেট", questions: [
+        { id: "area", label: "আপনি সিলেটের কোথায়?", options: [
+          { v: "chowhatta", t: "চৌহাট্টা" }, { v: "zindabazar", t: "জিন্দাবাজার" }, { v: "amberkhana", t: "আম্বরখানা" },
+          { v: "other", t: "সিলেটের অন্য এলাকা" }, { v: "outside", t: "সিলেটের বাইরে" } ] },
+        { id: "budget", label: "এই ট্রিটমেন্টের জন্য বাজেট কেমন?", options: [
+          { v: "under3k", t: "৳৩,০০০-এর কম" }, { v: "3to10k", t: "৳৩,০০০ – ১০,০০০" }, { v: "10to25k", t: "৳১০,০০০ – ২৫,০০০" },
+          { v: "25to60k", t: "৳২৫,০০০ – ৬০,০০০" }, { v: "60plus", t: "৳৬০,০০০+" }, { v: "unsure", t: "জানি না — আগে দাম জানাতে হবে" } ] },
+      ]},
+      { title: "শেষ ধাপ — আপনার পরিচয়", contact: true, questions: [] },
     ],
     verdicts: {
-      qualified: { title: "Slot confirm korar moto", next: "Porer step: WhatsApp-e pathan. Clinic apnar pochonder din/somoy-e slot confirm korbe." },
-      urgent: { title: "Ekhoni jogajog koren", next: "Betha beshi hole form-er reply-er jonno opekkha korben na — WhatsApp-e ekhoni message koren, clinic aajkei dekhar cheshta korbe." },
-      needsMore: { title: "Daam ta age janiye deya jabe", next: "Porer step: WhatsApp-e pathan. Clinic agei total cost-er estimate dibe — tarpor apni decide korben." },
-      alternative: { title: "Kom khoroch-er ekta option ase", next: "Apnar budget diye ei treatment-ta hobe na — tobe kom khoroch-er ekta option ase. WhatsApp-e pathan, dentist check kore bolbe." },
+      qualified: { title: "স্লট নিশ্চিত করার মতো", next: "পরের ধাপ: WhatsApp-এ পাঠান। ক্লিনিক আপনার পছন্দের দিন / সময়ে স্লট নিশ্চিত করবে।" },
+      urgent: { title: "এখনই যোগাযোগ করুন", next: "ব্যথা বেশি হলে ফর্মের উত্তরের জন্য অপেক্ষা করবেন না — WhatsApp-এ এখনই মেসেজ করুন, ক্লিনিক আজকেই দেখার চেষ্টা করবে।" },
+      needsMore: { title: "দামটা আগে জানিয়ে দেওয়া যাবে", next: "পরের ধাপ: WhatsApp-এ পাঠান। ক্লিনিক আগেই মোট খরচের হিসাব দেবে — তারপর আপনি সিদ্ধান্ত নেবেন।" },
+      alternative: { title: "কম খরচের একটি বিকল্প আছে", next: "আপনার বাজেটে এই ট্রিটমেন্টটি হবে না — তবে কম খরচের একটি বিকল্প আছে। WhatsApp-এ পাঠান, ডেন্টিস্ট চেক করে বলবেন।" },
     },
-    noMedicalNote: "Ekhane medical history, oshudh, allergy ba X-ray-r kotha likhben na. Oigulo booking-er por, private-e jante chawa hobe.",
+    noMedicalNote: "এখানে মেডিকেল হিস্ট্রি, ওষুধ, অ্যালার্জি বা X-ray-এর কথা লিখবেন না। সেগুলো বুকিংয়ের পর, ব্যক্তিগতভাবে জানতে চাওয়া হবে।",
   },
   pricing: {
-    eyebrow: "Daam — soja kotha",
-    title: "৳8,000 — ekbar-i. Monthly fee nai.",
-    lead: "Kono hidden charge na, kono subscription na. Apnar filter apnar — free hosting, monthly SaaS fee ৳0.",
-    flat: "one-time flat",
-    advance: "Advance — kaj shurur age", afterLive: "Live howar pore — 24 ghontay",
-    includesTitle: "Etar moddhe ja ja ase:",
-    includes: [ "Mobile-first Bangla/English filter web app", "Apnar logo, naam ar WhatsApp number diye branded", "Pre-filled WhatsApp summary — qualified lead shorashori apnar inbox-e", "24 ghontay live, apnar phone-e check kore delivery" ],
-    refund: "Refund promise: 24 ghontay logo shoho live na hole ৳3,000 advance full refund — on the spot.",
-    order: "WhatsApp-e order koren",
+    eyebrow: "মূল্য — সরাসরি কথা",
+    title: "৳৮,০০০ — একবারই। মাসিক ফি নেই।",
+    lead: "কোনো লুকানো চার্জ নেই, কোনো সাবস্ক্রিপশন নেই। আপনার ফিল্টার আপনারই — বিনামূল্যে হোস্টিং, মাসিক SaaS ফি ৳০।",
+    flat: "এককালীন ফ্ল্যাট",
+    advance: "অগ্রিম — কাজ শুরুর আগে", afterLive: "লাইভ হওয়ার পর — ২৪ ঘণ্টায়",
+    includesTitle: "এর মধ্যে যা যা আছে:",
+    includes: [ "মোবাইল-ফার্স্ট বাংলা / English ফিল্টার ওয়েব অ্যাপ", "আপনার লোগো, নাম ও WhatsApp নম্বর দিয়ে ব্র্যান্ড করা", "তৈরি WhatsApp সারাংশ — যোগ্য লিড সরাসরি আপনার ইনবক্সে", "২৪ ঘণ্টায় লাইভ, আপনার ফোনে যাচাই করে ডেলিভারি" ],
+    refund: "ফেরতের নিশ্চয়তা: ২৪ ঘণ্টায় লোগোসহ লাইভ না হলে ৳৩,০০০ অগ্রিম সম্পূর্ণ ফেরত — সঙ্গে সঙ্গে।",
+    order: "WhatsApp-এ অর্ডার করুন",
   },
   about: {
-    eyebrow: "Ke banacche",
-    title: "Mosharaf (Mo) — Sylhet",
-    lead: "Mechanical Engineering graduate, SUST. Delta Vix-er founder — Sylhet theke AI lead-qualification system banai, jeta ashol business-er inbox-er somossa solve kore.",
-    facts: [ "SUST — Mechanical Engineering", "Delta Vix — Founder", "Sylhet — local, hat-e hat-e" ],
+    eyebrow: "কে বানাচ্ছেন",
+    title: "মোশারফ — সিলেট",
+    lead: "মেকানিক্যাল ইঞ্জিনিয়ারিং স্নাতক, শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় (সাস্ট)। সিলেটের স্থানীয় ব্যবসার জন্য কাস্টম মোবাইল লিড ফিল্টার বানাই — যা ইনবক্সের আসল সমস্যা সমাধান করে।",
+    facts: [ "সাস্ট — মেকানিক্যাল ইঞ্জিনিয়ারিং", "সিলেট — স্থানীয়, হাতে-হাতে", "কাস্টম মোবাইল লিড ফিল্টার" ],
   },
   contact: {
-    eyebrow: "Jogajog",
-    title: "Filter-ta apnar business-er jonno chai?",
-    lead: "WhatsApp-e ekta message din — apnar business-er naam ar ki filter lagbe (Study Abroad / Dental) likhe. 24 ghontay live delivery, na hole advance refund.",
+    eyebrow: "যোগাযোগ",
+    title: "ফিল্টারটি আপনার ব্যবসার জন্য চান?",
+    lead: "WhatsApp-এ একটি মেসেজ দিন — আপনার ব্যবসার নাম ও কোন ফিল্টার লাগবে (স্টাডি অ্যাব্রড / ডেন্টাল) লিখে। ২৪ ঘণ্টায় লাইভ ডেলিভারি, না হলে অগ্রিম ফেরত।",
     waLine: "WhatsApp",
   },
-  footer: { tagline: "Non-serious message filter koren, serious lead paben.", price: "৳8,000 one-time · 24 ghontay live", labsLink: "Live demo — Labs", homeLink: "Home" },
+  footer: { tagline: "অপ্রয়োজনীয় মেসেজ ফিল্টার করুন, সিরিয়াস লিড পান।", price: "৳৮,০০০ এককালীন · ২৪ ঘণ্টায় লাইভ", labsLink: "লাইভ ডেমো — ল্যাব", homeLink: "হোম" },
   labs: {
-    badge: "Labs — live demo",
-    title: "Try kore dekhen — ashol filter, sample data diye.",
-    lead: "Nicher duto filter-i ashol kaj kore. Sample profile diye ek tap-e verdict dekhte paren. Kono sign-up nai, kichu pathano hoy na.",
-    studyCard: "Study-abroad filter — live demo", dentalCard: "Dental filter — live demo",
-    backHome: "Home page-e ashol filter use koren",
+    badge: "ল্যাব — লাইভ ডেমো",
+    title: "চেষ্টা করে দেখুন — আসল ফিল্টার, নমুনা তথ্য দিয়ে।",
+    lead: "নিচের ফিল্টার দুটি আসলেই কাজ করে। নমুনা প্রোফাইল দিয়ে এক ট্যাপে ফলাফল দেখতে পারেন। কোনো সাইন-আপ নেই, কিছু পাঠানো হয় না।",
+    studyCard: "স্টাডি অ্যাব্রড ফিল্টার — লাইভ ডেমো", dentalCard: "ডেন্টাল ফিল্টার — লাইভ ডেমো",
+    backHome: "হোম পেজে আসল ফিল্টার ব্যবহার করুন",
   },
 },
 
 en: {
   meta: {
-    title: "Prohori — Eligibility filter for Sylhet agencies and clinics",
+    title: "Prohori — Lead filter for Sylhet agencies and clinics",
     description: "Prohori — a 45-second eligibility filter for Sylhet study-abroad agencies and dental clinics. Only serious leads reach WhatsApp.",
   },
-  nav: { how: "How it works", filters: "Filters", pricing: "Pricing", labs: "Labs", home: "Home" },
-  cta: { check: "Am I eligible? Check now", wa: "Chat on WhatsApp", waSend: "Send on WhatsApp", waContinue: "Continue on WhatsApp" },
+  nav: { how: "How it works", demo: "Demo", pricing: "Pricing", labs: "Labs", home: "Home" },
+  cta: { demo: "Try Live Demo", wa: "Chat on WhatsApp", waSend: "Send on WhatsApp" },
   hero: {
     badge: "Sylhet · Study Abroad & Dental Clinics",
     title: "Filter out the non-serious messages. Keep the serious leads.",
     titleHtml: "Filter out the non-serious messages. <span class=\"hl\">Keep the serious leads.</span>",
-    lead: "A 45-second filter. A prospect checks their own eligibility — only the qualified lead reaches your WhatsApp, as a tidy summary.",
+    lead: "A 45-second filter your prospects fill in themselves — only the qualified lead reaches your WhatsApp, as a tidy summary.",
     note: "৳8,000 one-time · Live in 24 hours · ৳3,000 advance refunded in full if not live",
   },
   problem: {
     eyebrow: "The problem",
     title: "The same story in your inbox, every day",
-    lead: "What we heard from Sylhet agencies and clinics — no big claims, just what happens daily.",
+    lead: "The same kind of message arrives every day on Facebook and WhatsApp — most of it from people who are not ready yet.",
     cards: [
-      { t: "“Price koto?” — again and again", d: "The same question keeps coming on Facebook and WhatsApp. While you answer it, a serious student's message sinks to the bottom." },
-      { t: "Not eligible, but still messaging", d: "Students whose GPA, IELTS or 28-day bank funds don't match still message. Your team's time goes, conversions don't rise." },
+      { t: "“Price koto?” — again and again", d: "The same question keeps coming on Facebook and WhatsApp. While you answer it, a serious person's message sinks to the bottom." },
+      { t: "Not eligible, but still messaging", d: "Students whose GPA, IELTS or 28-day bank funds don't match still message. Your team's time goes, sales don't rise." },
       { t: "Leads lost on Fridays and at night", d: "When the office is closed or it's late, nobody can reply. The serious person goes somewhere else." },
     ],
     close: "Prohori does one thing: put the filter first. Only the person who is actually ready reaches you — already organised.",
@@ -252,74 +242,74 @@ en: {
       { t: "You reply only to the serious ones", d: "Your inbox holds only people worth talking to. Your team's time is saved, and serious leads stop getting lost." },
     ],
   },
-  filtersIntro: {
-    eyebrow: "Two filters",
-    title: "One filter for your business",
-    lead: "Both are mobile-first, Bangla/English, and branded with your logo, name and WhatsApp number.",
+  demoIntro: {
+    eyebrow: "Live demo",
+    title: "See it for yourself — this is how the filter works",
+    lead: "Below is a demo of the filter your customers will use. Pick a tab, answer a few questions, and see the summary that goes to WhatsApp.",
+    buyerNote: "This demo is for your customers — see how they will use the filter.",
+    studyTab: "Study Abroad Demo",
+    dentalTab: "Dental Clinic Demo",
   },
   common: {
-    back: "Back", next: "Next step", startOver: "Start again", reset: "Reset",
-    stepOf: "Step {n} of 3", sample: "Try with a sample profile", demoNote: "DEMO — sample data. Your answers are not sent anywhere.",
+    back: "← Back", continue: "Continue", startOver: "Start again", reset: "Start again",
+    stepOf: "Step {n} of {total}", sample: "Try with a sample profile",
+    demoNote: "DEMO — sample data. Your answers are not sent anywhere.",
     demoWaNote: "This is a demo. Your answers were not sent. Use the real filter on the home page.",
     useReal: "Use the real filter here", required: "Please answer to continue",
     nameLabel: "Your name", namePh: "e.g. Rafi Ahmed",
     waLabel: "WhatsApp number", waPh: "e.g. 01712-345678",
     optin: "Prohori may message me on WhatsApp about my enquiry.",
     waHow: "Tap the button and WhatsApp opens with your answers already written — you tap Send. No message goes anywhere until you send it.",
-    optional: "optional",
+    optional: "optional", change: "Change",
   },
   study: {
     tag: "Study Abroad / IELTS Agency",
     title: "Eligibility Filter",
     lead: "In 45 seconds a student knows whether they are ready to apply — or whether IELTS or bank funds need work first.",
-    steps: [
-      { title: "Your goal", questions: [
-        { id: "level", label: "What level do you want to study?", options: [
-          { v: "bachelor", t: "Bachelor's (after HSC)" }, { v: "masters", t: "Master's" },
-          { v: "diploma", t: "Diploma" }, { v: "foundation", t: "Foundation" }, { v: "phd", t: "PhD" } ] },
+    screens: [
+      { title: "Your destination", questions: [
         { id: "destination", label: "Where do you want to go?", options: [
           { v: "uk", t: "UK" }, { v: "canada", t: "Canada" }, { v: "usa", t: "USA" },
           { v: "australia", t: "Australia" }, { v: "malaysia", t: "Malaysia" },
           { v: "europe", t: "Europe" }, { v: "unsure", t: "Not sure yet" } ] },
-        { id: "subject", label: "What subject do you want to study?", options: [
-          { v: "business", t: "Business" }, { v: "engineering", t: "Engineering / IT" },
-          { v: "health", t: "Health / Nursing" }, { v: "law", t: "Law" },
-          { v: "arts", t: "Arts / Design" }, { v: "other", t: "Something else" } ] },
       ]},
-      { title: "Can you qualify?", questions: [
+      { title: "Study level", questions: [
+        { id: "level", label: "What level do you want to study?", options: [
+          { v: "bachelor", t: "Bachelor's (after HSC)" }, { v: "masters", t: "Master's" },
+          { v: "diploma", t: "Diploma" }, { v: "foundation", t: "Foundation" }, { v: "phd", t: "PhD" } ] },
+      ]},
+      { title: "Results & gap", questions: [
         { id: "academic", label: "What was your last result?", branchBy: "level", optionsByLevel: {
           bachelor: [ { v: "gpa50", t: "HSC GPA 5.0" }, { v: "gpa45", t: "HSC GPA 4.5 – 4.99" }, { v: "gpa40", t: "HSC GPA 4.0 – 4.49" }, { v: "gpa35", t: "HSC GPA 3.5 – 3.99" }, { v: "gpaBelow35", t: "HSC GPA below 3.5" } ],
           masters: [ { v: "cgpa35", t: "Bachelor's CGPA 3.5+" }, { v: "cgpa30", t: "Bachelor's CGPA 3.0 – 3.49" }, { v: "cgpa275", t: "Bachelor's CGPA 2.75 – 2.99" }, { v: "cgpaBelow275", t: "Bachelor's CGPA below 2.75" } ],
           phd: [ { v: "cgpa35", t: "Bachelor's/Master's CGPA 3.5+" }, { v: "cgpa30", t: "Bachelor's/Master's CGPA 3.0 – 3.49" }, { v: "cgpa275", t: "Bachelor's/Master's CGPA 2.75 – 2.99" }, { v: "cgpaBelow275", t: "Bachelor's/Master's CGPA below 2.75" } ],
           _default: [ { v: "gpa50", t: "HSC GPA 5.0" }, { v: "gpa45", t: "HSC GPA 4.5 – 4.99" }, { v: "gpa40", t: "HSC GPA 4.0 – 4.49" }, { v: "gpa35", t: "HSC GPA 3.5 – 3.99" }, { v: "gpaBelow35", t: "HSC GPA below 3.5" } ] } },
-        { id: "english", label: "What is your English test status?", options: [
-          { v: "ielts65", t: "IELTS 6.5+" }, { v: "ielts60", t: "IELTS 6.0" }, { v: "ielts55", t: "IELTS 5.5" },
-          { v: "ieltsBelow55", t: "IELTS below 5.5" }, { v: "notTaken", t: "Not taken yet" },
-          { v: "moi", t: "I have an MOI letter" }, { v: "pte", t: "PTE" }, { v: "toefl", t: "TOEFL" }, { v: "duolingo", t: "Duolingo" } ] },
         { id: "gap", label: "Any gap since your last exam?", options: [
           { v: "none", t: "No gap" }, { v: "lt1", t: "Under 1 year" }, { v: "1to2", t: "1 – 2 years" },
           { v: "3to5", t: "3 – 5 years" }, { v: "5plus", t: "More than 5 years" } ] },
         { id: "gapWhat", label: "What did you do during the gap?", showIf: { id: "gap", not: "none" }, options: [
           { v: "workRelevant", t: "Work — relevant to my subject" }, { v: "workOther", t: "Work — something else" },
           { v: "ieltsPrep", t: "IELTS preparation" }, { v: "family", t: "Family reasons" }, { v: "nothing", t: "Nothing yet" } ] },
-        { id: "budget", label: "Budget per year? (tuition + living)", options: [
+      ]},
+      { title: "English test", questions: [
+        { id: "english", label: "What is your English test status?", options: [
+          { v: "ielts65", t: "IELTS 6.5+" }, { v: "ielts60", t: "IELTS 6.0" }, { v: "ielts55", t: "IELTS 5.5" },
+          { v: "ieltsBelow55", t: "IELTS below 5.5" }, { v: "notTaken", t: "Not taken yet" },
+          { v: "moi", t: "I have an MOI letter" }, { v: "pte", t: "PTE" }, { v: "toefl", t: "TOEFL" }, { v: "duolingo", t: "Duolingo" } ] },
+      ]},
+      { title: "Budget & funds", questions: [
+        { id: "budget", label: "What is your budget per year? (tuition + living)", options: [
           { v: "under15", t: "Under ৳15 lakh" }, { v: "15to30", t: "৳15 – 30 lakh" }, { v: "30to45", t: "৳30 – 45 lakh" },
           { v: "45to60", t: "৳45 – 60 lakh" }, { v: "60plus", t: "৳60 lakh+" }, { v: "unsure", t: "Not sure — how much is needed?" } ] },
         { id: "funding", label: "Who will fund it, and have the funds been in the bank for 28 days?", hint: "UK visa rule: the money must have been in the bank for at least 28 days.", options: [
           { v: "held28", t: "Family/self — held 28+ days" }, { v: "not28", t: "Family/self — not yet 28 days" },
           { v: "loan", t: "Bank loan approved" }, { v: "sponsor", t: "A sponsor will pay" }, { v: "unsure", t: "Not sure yet" } ] },
       ]},
-      { title: "When, and who you are", questions: [
-        { id: "intake", label: "Which intake do you want?", options: [
-          { v: "sep2027", t: "September 2027" }, { v: "jan2028", t: "January 2028" },
-          { v: "sep2028", t: "September 2028" }, { v: "asap", t: "As soon as possible" }, { v: "unsure", t: "Not sure yet" } ] },
-        { id: "refusal", label: "Have you ever had a visa refused?", optional: true, options: [
-          { v: "no", t: "No" }, { v: "yes", t: "Yes — I was refused before" }, { v: "preferNot", t: "Prefer not to say" } ] },
-      ]},
+      { title: "Last step — your details", contact: true, questions: [] },
     ],
     areas: { academic: "Academic", english: "English", funds: "Funds" },
     verdicts: {
-      qualified: { title: "Qualified — ready to talk", next: "Next step: send your summary on WhatsApp. The agency will reply about intake and documents." },
+      qualified: { title: "Qualified — ready to talk", next: "Next step: send your summary on WhatsApp. The agency will reply within 24 hours — about intake and documents." },
       needsMore: { title: "Needs a bit more — still worth talking", next: "Next step: send it on WhatsApp. A counsellor will say exactly what to fix — IELTS, funds, or destination." },
       notReady: { title: "Not ready yet — but there is a path", next: "Next step: send it on WhatsApp. A counsellor can offer a foundation year, a lower-cost destination, or an IELTS/funds plan. This is not the end." },
     },
@@ -344,49 +334,38 @@ en: {
     title: "Cost & Slot Filter",
     lead: "The patient says what treatment they need, how urgent it is, and when they can come — you only confirm the slot and the cost.",
     urgentBanner: "Tooth pain, swelling, bleeding or a broken tooth? Don't wait for a form reply — message us on WhatsApp now.",
-    steps: [
-      { title: "What you need, how urgent", questions: [
-        { id: "patient", label: "Are you a new patient?", options: [
-          { v: "new", t: "New patient" }, { v: "existing", t: "I've been before" }, { v: "family", t: "Booking for a family member" } ] },
+    screens: [
+      { title: "Treatment", questions: [
         { id: "treatment", label: "What treatment do you need?", options: [
           { v: "checkup", t: "Check-up / Cleaning" }, { v: "pain", t: "Tooth pain / a problem" }, { v: "filling", t: "Filling" },
           { v: "rootcanal", t: "Root Canal" }, { v: "crown", t: "Crown" }, { v: "braces", t: "Braces / Aligner" },
           { v: "whitening", t: "Whitening" }, { v: "implant", t: "Implant" }, { v: "denture", t: "Denture" },
           { v: "child", t: "Child's visit" }, { v: "unsure", t: "Not sure — needs assessment" } ] },
+      ]},
+      { title: "Urgency", questions: [
         { id: "urgency", label: "How urgent is it?", options: [
           { v: "today", t: "Today / tomorrow" }, { v: "fewDays", t: "Within a few days" },
           { v: "twoWeeks", t: "Within 2 weeks" }, { v: "month", t: "Within this month" }, { v: "flexible", t: "Any time" } ] },
         { id: "painLevel", label: "How bad is the pain? (1 – 10)", showIf: { id: "urgency", is: "today" }, options: [
           { v: "low", t: "1 – 3 (mild)" }, { v: "mid", t: "4 – 6 (moderate)" }, { v: "high", t: "7 – 10 (severe)" } ] },
-        { id: "painSince", label: "How long has it hurt?", showIf: { id: "urgency", is: "today" }, options: [
-          { v: "today", t: "Started today" }, { v: "days", t: "2 – 3 days" }, { v: "week", t: "1 week+" } ] },
       ]},
-      { title: "When, where, and before", questions: [
-        { id: "days", label: "Which days work? (pick more than one)", multi: true, options: [
+      { title: "Day & time", questions: [
+        { id: "days", label: "Which days work? (pick more than one)", multi: true, chips: true, options: [
           { v: "sat", t: "Saturday" }, { v: "sun", t: "Sunday" }, { v: "mon", t: "Monday" }, { v: "tue", t: "Tuesday" },
           { v: "wed", t: "Wednesday" }, { v: "thu", t: "Thursday" }, { v: "fri", t: "Friday" } ] },
         { id: "time", label: "What time works?", options: [
           { v: "morning", t: "Morning (10 – 12)" }, { v: "midday", t: "Midday (12 – 3)" },
           { v: "afternoon", t: "Afternoon (3 – 5)" }, { v: "evening", t: "Evening (5 – 8)" } ] },
+      ]},
+      { title: "Area & budget", questions: [
         { id: "area", label: "Where in Sylhet are you?", options: [
           { v: "chowhatta", t: "Chowhatta" }, { v: "zindabazar", t: "Zindabazar" }, { v: "amberkhana", t: "Amberkhana" },
           { v: "other", t: "Another Sylhet area" }, { v: "outside", t: "Outside Sylhet" } ] },
-        { id: "prevTreatment", label: "Have you had this treatment before?", options: [
-          { v: "no", t: "No" }, { v: "yes", t: "Yes" }, { v: "unsure", t: "Not sure" } ] },
-        { id: "lastVisit", label: "When did you last see a dentist?", options: [
-          { v: "lt6", t: "Within 6 months" }, { v: "6to12", t: "6 – 12 months ago" }, { v: "1to2", t: "1 – 2 years ago" },
-          { v: "gt2", t: "More than 2 years ago" }, { v: "never", t: "Never" } ] },
-      ]},
-      { title: "Budget, payment, and you", questions: [
         { id: "budget", label: "What is your budget for this treatment?", options: [
           { v: "under3k", t: "Under ৳3,000" }, { v: "3to10k", t: "৳3,000 – 10,000" }, { v: "10to25k", t: "৳10,000 – 25,000" },
           { v: "25to60k", t: "৳25,000 – 60,000" }, { v: "60plus", t: "৳60,000+" }, { v: "unsure", t: "Not sure — tell me the cost first" } ] },
-        { id: "estimate", label: "Do you want a written total-cost estimate before treatment?", options: [
-          { v: "yes", t: "Yes, please" }, { v: "no", t: "No, not needed" } ] },
-        { id: "payment", label: "How will you pay?", options: [
-          { v: "cash", t: "Cash" }, { v: "bkash", t: "bKash" }, { v: "nagad", t: "Nagad" },
-          { v: "bank", t: "Bank transfer" }, { v: "unsure", t: "Not sure yet" } ] },
       ]},
+      { title: "Last step — your details", contact: true, questions: [] },
     ],
     verdicts: {
       qualified: { title: "Ready to confirm a slot", next: "Next step: send it on WhatsApp. The clinic will confirm a slot on your preferred day and time." },
@@ -409,9 +388,9 @@ en: {
   },
   about: {
     eyebrow: "Who builds it",
-    title: "Mosharaf (Mo) — Sylhet",
-    lead: "Mechanical Engineering graduate, SUST. Founder of Delta Vix — building AI lead-qualification systems from Sylhet that solve a real inbox problem for real businesses.",
-    facts: [ "SUST — Mechanical Engineering", "Delta Vix — Founder", "Sylhet — local, in person" ],
+    title: "Mosharaf — Sylhet",
+    lead: "Mechanical Engineering graduate, SUST (Shahjalal University of Science and Technology). I build custom mobile lead filters for local Sylhet businesses — filters that solve the real inbox problem.",
+    facts: [ "SUST — Mechanical Engineering", "Sylhet — local, in person", "Custom mobile lead filters" ],
   },
   contact: {
     eyebrow: "Contact",
@@ -424,7 +403,7 @@ en: {
     badge: "Labs — live demos",
     title: "Try it yourself — the real filters, with sample data.",
     lead: "Both filters below really work. Try a sample profile in one tap and see a verdict. No sign-up, nothing is sent.",
-    studyCard: "Study-abroad filter — live demo", dentalCard: "Dental filter — live demo",
+    studyCard: "Study Abroad filter — live demo", dentalCard: "Dental filter — live demo",
     backHome: "Use the real filter on the home page",
   },
 },
