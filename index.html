@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prohori — Instant Eligibility Filter for Sylhet Agencies &amp; Clinics</title>
-  <meta name="description" content="Prohori is a fast, mobile-first Bangla/English filter for Sylhet study-abroad agencies and dental clinics. It qualifies a prospect in 45 seconds and sends only the serious lead to the owner on WhatsApp. ৳8,000 one-time, live in 24 hours.">
-  <meta property="og:title" content="Prohori — Instant Eligibility Filter for Sylhet Agencies &amp; Clinics">
+  <title>Prohori — Sylhet-er agency o clinic-er jonno eligibility filter</title>
+  <meta name="description" content="Prohori — Sylhet-er study-abroad agency ar dental clinic-er jonno 45-second-er eligibility filter. Shudhu serious lead WhatsApp-e ashe.">
+  <meta property="og:title" content="Prohori — Instant Eligibility Filter for Sylhet Agencies & Clinics">
   <meta property="og:description" content="Non-serious message filter koren, serious lead paben. 45-second filter, WhatsApp-e shudhu qualified lead. ৳8,000 one-time, 24 ghontay live.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="bn_BD">
@@ -13,9 +13,8 @@
   <meta property="og:image" content="assets/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="lang-bn">
 
-  <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Prohori — home">
@@ -23,232 +22,122 @@
         <span class="brand-name">Prohori <span class="bn">প্রহরী</span></span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#problem">Somossa</a>
-        <a href="#how">Kivabe kaaj kore</a>
-        <a href="#products">Filter</a>
-        <a href="#demo">Live demo</a>
-        <a href="#pricing">Daam</a>
+        <a href="#how" data-i18n="nav.how">Kivabe kaaj kore</a>
+        <a href="#filters" data-i18n="nav.filters">Filter</a>
+        <a href="#pricing" data-i18n="nav.pricing">Daam</a>
+        <a href="labs.html" data-i18n="nav.labs">Labs</a>
       </nav>
-      <a class="btn btn-green btn-small" data-wa href="#contact"><span data-wa-label>WhatsApp-e kotha bolun</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language / Bhasha">
+        <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <a class="btn btn-dark btn-small" data-wa href="#filters"><span data-i18n="cta.check">Ami ki joggo? Check koren</span></a>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- 1. Hero -->
+    <!-- Hero -->
     <section class="hero">
       <div class="wrap">
-        <img class="hero-logo" src="assets/logo.png" alt="Prohori — PROHORI shield logo" width="120" height="120">
-        <span class="hero-badge">Sylhet · Study Abroad &amp; Dental Clinics</span>
-        <h1>Non-serious message filter koren, <span class="hl">serious lead paben.</span></h1>
-        <p class="lead">Prohori ekta fast, mobile-first Bangla/English filter. Prospect 45 second-e nijer joggota check kore — shudhu qualified lead-ta apnar WhatsApp-e ashe, ekta guchano summary shoho. Baki "Price koto?" message gulo ar apnar team-er somoy khabe na.</p>
+        <img class="hero-logo" src="assets/logo.png" alt="Prohori — PROHORI shield logo" width="84" height="84">
+        <span class="hero-badge" data-i18n="hero.badge">Sylhet · Study Abroad o Dental Clinic</span>
+        <h1 data-i18n-html="hero.titleHtml">Non-serious message filter koren, <span class="hl">serious lead paben.</span></h1>
+        <p class="lead" data-i18n="hero.lead">45 second-er ekta filter. Prospect nijer joggota check kore — shudhu qualified lead-ta apnar WhatsApp-e ashe, guchano summary shoho.</p>
         <div class="hero-cta">
-          <a class="btn btn-amber" data-wa href="#contact"><span data-wa-label>WhatsApp-e kotha bolun</span></a>
-          <a class="btn btn-outline" href="#demo" style="border-color:#1db584;color:#1db584;">45-second demo ta dekhun</a>
+          <a class="btn btn-primary" href="#filter-study" data-i18n="cta.check">Ami ki joggo? Check koren</a>
         </div>
-        <p class="hero-note">৳8,000 one-time · 24 ghontay live · ৳3,000 advance — live na hole full refund</p>
-
-        <div class="hero-card">
-          <h3>Owner ki paben? Eta dekhte hobe:</h3>
-          <p class="small">Ekjon student filter sesh korle apnar WhatsApp-e emon ekta message ashbe:</p>
-          <div class="wa-preview"><span class="wa-label">WhatsApp summary — udahoron</span>
-Prohori Filter — Study Abroad
-Destination: UK
-GPA: 8.0 – 9.0
-IELTS: 6.0 – 6.5
-Bank fund (28 din): Ha, ready
-Budget: ৳25 – 40 lakh
-Verdict: Serious lead — kotha bolar moto</div>
-          <p class="small">Naam, GPA, IELTS, bank fund, budget — shob ek message-e. Apni shudhu serious der reply diben.</p>
-        </div>
+        <p class="hero-note" data-i18n="hero.note">৳8,000 one-time · 24 ghontay live · live na hole ৳3,000 advance full refund</p>
       </div>
     </section>
 
-    <!-- 2. Problem -->
+    <!-- Problem -->
     <section class="section" id="problem">
       <div class="wrap">
-        <span class="eyebrow">Somossa ta ki</span>
-        <h2>Apnar inbox-e protidin eki golpo</h2>
-        <p class="lead">Amra Sylhet-er agency ar clinic-er sathe kotha bole ei somossa gulo shunechi. Kono boro dabi na — shudhu ja protidin hoy:</p>
-        <div class="problem-grid">
-          <div class="problem-card">
-            <div class="icon-dot" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e8a68" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/></svg>
-            </div>
-            <h3>"Price koto?" — bar bar</h3>
-            <p>Facebook/WhatsApp-e eki proshno ashtei thake. Uttor dite dite ashol serious student ba patient-er message niche chole jay.</p>
-          </div>
-          <div class="problem-card">
-            <div class="icon-dot" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e8a68" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            </div>
-            <h3>Joggo na, tobu knock</h3>
-            <p>GPA, IELTS ba 28 din-er bank fund match kore na — emon onek student-o knock dey. Team-er somoy jay, conversion bare na.</p>
-          </div>
-          <div class="problem-card">
-            <div class="icon-dot" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e8a68" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h3>Shukrobar / rat-e lead haray</h3>
-            <p>Office bondho thakle, ba rat-e, keu reply dite pare na. Serious manush-ta tokhon onno kothao chole jay.</p>
-          </div>
-        </div>
-        <p style="margin-top:18px;"><strong>Prohori-r kaj shudhu ekta:</strong> filter-ta agei bosano. Je ashol-e ready, shudhu shei ashe apnar kache — guchano obosthay.</p>
+        <span class="eyebrow" data-i18n="problem.eyebrow">Somossa ta ki</span>
+        <h2 data-i18n="problem.title">Apnar inbox-e protidin eki golpo</h2>
+        <p class="lead" data-i18n="problem.lead">Sylhet-er agency ar clinic-er sathe kotha bole amra ja shunechi — kono boro dabi na, shudhu ja protidin hoy.</p>
+        <div class="grid-3" id="problem-cards"></div>
+        <p class="section-close"><strong data-i18n="problem.close">Prohori-r kaj shudhu ekta: filter-ta agei bosano. Je ashol-e ready, shudhu shei ashe apnar kache — guchano obosthay.</strong></p>
       </div>
     </section>
 
-    <!-- 3. How it works -->
+    <!-- How it works -->
     <section class="section alt" id="how">
       <div class="wrap">
-        <span class="eyebrow">Kivabe kaaj kore</span>
-        <h2>3 step. Kono app install na. Kono monthly fee na.</h2>
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <h3>Prospect 45 second-e filter dey</h3>
-            <p>Apnar Facebook page, WhatsApp status ba poster-er link-e click kore student/patient koyekta chhoto proshner uttor dey — Bangla ba English-e, phone thekei.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <h3>Shudhu qualified summary ashe</h3>
-            <p>Filter shesh hole ekta pre-filled WhatsApp message toiri hoy — naam, GPA/IELTS/bank fund, ba treatment/urgency/slot — shob ek sathe. Non-serious ra agei chhaka pore.</p>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <h3>Apni shudhu serious der reply den</h3>
-            <p>Apnar inbox-e ashe shudhu tara, jader sathe kotha bola worth it. Team-er somoy bache, ar serious lead ar haray na.</p>
-          </div>
-        </div>
+        <span class="eyebrow" data-i18n="how.eyebrow">Kivabe kaaj kore</span>
+        <h2 data-i18n="how.title">3 step. Kono app install na. Kono monthly fee na.</h2>
+        <div class="grid-3" id="how-steps"></div>
       </div>
     </section>
 
-    <!-- 4. Two products -->
-    <section class="section" id="products">
+    <!-- Filters -->
+    <section class="section" id="filters">
       <div class="wrap">
-        <span class="eyebrow">Dui ta filter</span>
-        <h2>Apnar business onujayi ekta filter</h2>
-        <p class="lead">Dutoi mobile-first, Bangla/English, ar apnar logo/naam/WhatsApp number diye branded hoy.</p>
-        <div class="product-grid">
-          <article class="product">
-            <span class="tag">Study Abroad / IELTS Agency</span>
-            <h3>Eligibility Filter</h3>
-            <p>Student 45 second-e bujhe jay — se ki ashol-e apply korar moto obosthay ase, naki age IELTS ba bank fund ready korte hobe.</p>
-            <ul class="check-list">
-              <li>Destination: UK / Europe / USA / Canada / Australia</li>
-              <li>GPA — SSC + HSC</li>
-              <li>IELTS score (na thakleo cholbe)</li>
-              <li>28 din-er bank fund ready kina</li>
-              <li>Budget — motamuti koto</li>
-            </ul>
-            <a class="btn btn-green" href="#demo">Demo ta try koren</a>
-          </article>
-          <article class="product">
-            <span class="tag">Dental Clinic</span>
-            <h3>Cost &amp; Slot Filter</h3>
-            <p>Patient agei bole dey ki treatment lagbe, koto ta joruri, ar kokhon ashte parbe — apni shudhu slot ar daam confirm koren.</p>
-            <ul class="check-list">
-              <li>Treatment: checkup, filling, root canal, braces, implant</li>
-              <li>Urgency: aajkei / ei soptahe / ei mash-e</li>
-              <li>Slot: shokal / dupur / bikal / shondha</li>
-              <li>Budget — motamuti koto</li>
-            </ul>
-            <p class="small">Dental filter-er full interactive demo ashtese — Day 1-er reply dekhe final kora hobe.</p>
-          </article>
+        <span class="eyebrow" data-i18n="filtersIntro.eyebrow">Dui ta filter</span>
+        <h2 data-i18n="filtersIntro.title">Apnar business onujayi ekta filter</h2>
+        <p class="lead" data-i18n="filtersIntro.lead">Dutoi mobile-first, Bangla/English, ar apnar logo, naam ar WhatsApp number diye branded hoy.</p>
+
+        <div class="filter-block" id="filter-study-block">
+          <div class="filter-head">
+            <span class="tag" data-i18n="study.tag">Study Abroad / IELTS Agency</span>
+            <h3 data-i18n="study.title">Eligibility Filter</h3>
+            <p class="lead" data-i18n="study.lead">Student 45 second-e bujhe jay — se ki ashol-e apply korar moto obosthay ase, naki age IELTS ba bank fund ready korte hobe.</p>
+          </div>
+          <div class="filter" id="filter-study"></div>
+        </div>
+
+        <div class="filter-block" id="filter-dental-block">
+          <div class="filter-head">
+            <span class="tag" data-i18n="dental.tag">Dental Clinic</span>
+            <h3 data-i18n="dental.title">Cost o Slot Filter</h3>
+            <p class="lead" data-i18n="dental.lead">Patient agei bole dey ki treatment lagbe, koto ta joruri, ar kokhon ashte parbe — apni shudhu slot ar daam confirm koren.</p>
+          </div>
+          <div class="urgent-banner" data-i18n="dental.urgentBanner">Daan-te betha, fula, rokto, ba daant bhenge gele — form-er reply-er jonno opekkha korben na. Ekhoni WhatsApp-e call/message koren.</div>
+          <div class="filter" id="filter-dental"></div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Live mini-demo -->
-    <section class="section alt" id="demo">
-      <div class="wrap">
-        <span class="eyebrow">Live demo — ekhoni try koren</span>
-        <h2>45-second filter — Study Abroad</h2>
-        <p class="lead">Nijerai ekta udahoron diye dekhun. Shesh-e apni dekhte paben agency-r WhatsApp-e thik ki summary jeto.</p>
-        <div class="demo" id="demo-filter">
-          <div id="demo-quiz">
-            <p class="small" id="demo-count">Proshno 1 / 5</p>
-            <div class="demo-progress" aria-hidden="true"><div class="demo-progress-bar" id="demo-bar"></div></div>
-            <p class="demo-q" id="demo-question">Kon desh-e jete chan?</p>
-            <div class="demo-options" id="demo-options"></div>
-            <div class="demo-nav">
-              <button class="btn btn-outline btn-small" type="button" id="demo-back">Pichone</button>
-            </div>
-          </div>
-          <div class="demo-result" id="demo-result">
-            <h3>Apnar filter-er folafol</h3>
-            <span class="verdict ready" id="demo-verdict">Serious lead — kotha bolar moto</span>
-            <p id="demo-verdict-text"></p>
-            <div class="wa-preview"><span class="wa-label">WhatsApp-e jeto — ei summary ta</span>
-<span id="demo-summary"></span></div>
-            <div class="hero-cta">
-              <a class="btn btn-green" id="demo-send" data-wa href="#contact"><span data-wa-label>WhatsApp-e pathan</span></a>
-              <button class="btn btn-outline" type="button" id="demo-restart">Abar try koren</button>
-            </div>
-            <p class="notice" data-wa-notice><strong>WhatsApp number ashtese.</strong> Prohori-r WhatsApp Business number ekhono ei site-e bosano hoy ni — tai ekhono live wa.me link khulbe na. Summary ta uporei dekhte paben. Number bosale (config.js-e, 2 minute-er kaj) ei button tai shorashori WhatsApp khulbe.</p>
-            <p class="notice" data-wa-live style="display:none;">Number bosano ase — uporer button-e click korle summary-ta WhatsApp-e khulbe.</p>
-          </div>
-        </div>
-        <p class="small" style="margin-top:12px;">Note: ei demo kono university-r admission decision dey na. Eta shudhu bojhay — student-ta kotha bolar moto ready kina, agency-r somoy bachate.</p>
-      </div>
-    </section>
-
-    <!-- 6. Pricing -->
+    <!-- Pricing -->
     <section class="section dark" id="pricing">
       <div class="wrap">
-        <span class="eyebrow">Daam — soja kotha</span>
-        <h2>৳8,000 — ekbar-i. Monthly fee nai.</h2>
-        <p class="lead">Kono hidden charge na, kono subscription na. Apnar filter apnar — Vercel-e free hosting, monthly SaaS fee ৳0.</p>
+        <span class="eyebrow" data-i18n="pricing.eyebrow">Daam — soja kotha</span>
+        <h2 data-i18n="pricing.title">৳8,000 — ekbar-i. Monthly fee nai.</h2>
+        <p class="lead" data-i18n="pricing.lead">Kono hidden charge na, kono subscription na. Apnar filter apnar — free hosting, monthly SaaS fee ৳0.</p>
         <div class="price-card">
-          <p class="price-big">৳8,000 <span>one-time flat</span></p>
+          <p class="price-big">৳8,000 <span data-i18n="pricing.flat">one-time flat</span></p>
           <div class="price-split">
-            <div><strong>৳3,000</strong>Advance — kaj shurur age</div>
-            <div><strong>৳5,000</strong>Live howar pore — 24 ghontay</div>
+            <div><strong>৳3,000</strong><span data-i18n="pricing.advance">Advance — kaj shurur age</span></div>
+            <div><strong>৳5,000</strong><span data-i18n="pricing.afterLive">Live howar pore — 24 ghontay</span></div>
           </div>
-          <ul class="check-list">
-            <li>Mobile-first Bangla/English filter web app</li>
-            <li>Apnar logo, naam ar WhatsApp number diye branded</li>
-            <li>Pre-filled WhatsApp summary — qualified lead shorashori apnar inbox-e</li>
-            <li>24 ghontay live, apnar phone-e check kore delivery</li>
-          </ul>
-          <p class="refund">Refund promise: 24 ghontay logo shoho live na hole ৳3,000 advance full refund — on the spot.</p>
-          <p style="margin-top:14px;"><a class="btn btn-amber btn-block" data-wa href="#contact"><span data-wa-label>WhatsApp-e order koren</span></a></p>
+          <h3 data-i18n="pricing.includesTitle">Etar moddhe ja ja ase:</h3>
+          <ul class="check-list" id="includes-list"></ul>
+          <p class="refund" data-i18n="pricing.refund">Refund promise: 24 ghontay logo shoho live na hole ৳3,000 advance full refund — on the spot.</p>
+          <p style="margin-top:16px;"><a class="btn btn-primary btn-block" data-wa href="#contact"><span data-i18n="pricing.order">WhatsApp-e order koren</span></a></p>
         </div>
       </div>
     </section>
 
-    <!-- 7. About Mo -->
+    <!-- About -->
     <section class="section" id="about">
       <div class="wrap">
-        <span class="eyebrow">Ke banacche</span>
-        <h2>Mosharaf (Mo) — Sylhet</h2>
-        <p class="lead">Mechanical Engineering graduate, SUST. Delta Vix-er founder — Sylhet theke AI lead-qualification system banai, jeta ashol business-er inbox-er somossa solve kore.</p>
-        <div class="about-grid">
-          <div class="about-card">
-            <h3>SUST — Mechanical Engineering</h3>
-            <p>Engineering background, machine learning-e kaj kora — tai filter-ta guess-work na, system hishebe banano.</p>
-          </div>
-          <div class="about-card">
-            <h3>Delta Vix — Founder</h3>
-            <p>AI-automated B2B client-acquisition pipeline ar ROI/lead calculator banai — US/UK roofing, HVAC, medspa ar dental client-der jonno.</p>
-          </div>
-          <div class="about-card">
-            <h3>Sylhet — local, hat-e hat-e</h3>
-            <p>Zindabazar / Chowhatta office-e giye kaj dekha jay. Filter live howar pore apnar phone-e check kore delivery deya hoy.</p>
-          </div>
-        </div>
+        <span class="eyebrow" data-i18n="about.eyebrow">Ke banacche</span>
+        <h2 data-i18n="about.title">Mosharaf (Mo) — Sylhet</h2>
+        <p class="lead" data-i18n="about.lead">Mechanical Engineering graduate, SUST. Delta Vix-er founder — Sylhet theke AI lead-qualification system banai, jeta ashol business-er inbox-er somossa solve kore.</p>
+        <div class="facts" id="about-facts"></div>
       </div>
     </section>
 
-    <!-- 8. Contact -->
+    <!-- Contact -->
     <section class="section alt" id="contact">
       <div class="wrap">
         <div class="contact-box">
-          <span class="eyebrow">Jogajog</span>
-          <h2>Filter-ta apnar business-er jonno chai?</h2>
-          <p>WhatsApp-e ekta message din — apnar business-er naam ar ki filter lagbe (Study Abroad / Dental) likhe. 24 ghontay live delivery, na hole advance refund.</p>
-          <p><a class="btn btn-amber" data-wa href="#contact"><span data-wa-label>WhatsApp-e kotha bolun</span></a></p>
-          <p class="notice" data-wa-notice style="background:rgba(29,181,132,.14);border-color:rgba(29,181,132,.5);color:#e6f7f1;"><strong>WhatsApp number ashtese.</strong> Prohori-r WhatsApp Business number ekhono site-e bosano hoy ni. Number pele ei button-tai shorashori WhatsApp khulbe.</p>
-          <p style="color:#e6f7f1;">WhatsApp: <strong>01837-879515</strong> · Sylhet, Bangladesh · Prohori — Instant Eligibility / Cost Filter</p>
+          <span class="eyebrow" data-i18n="contact.eyebrow">Jogajog</span>
+          <h2 data-i18n="contact.title">Filter-ta apnar business-er jonno chai?</h2>
+          <p class="lead" data-i18n="contact.lead">WhatsApp-e ekta message din — apnar business-er naam ar ki filter lagbe (Study Abroad / Dental) likhe. 24 ghontay live delivery, na hole advance refund.</p>
+          <p><a class="btn btn-primary" data-wa href="#contact"><span data-i18n="cta.wa">WhatsApp-e kotha bolun</span></a></p>
+          <p><span data-i18n="contact.waLine">WhatsApp</span>: <strong id="wa-display">01837-879515</strong> · Sylhet, Bangladesh</p>
         </div>
       </div>
     </section>
@@ -257,13 +146,14 @@ Verdict: Serious lead — kotha bolar moto</div>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span><strong>Prohori</strong> <span class="bangla">প্রহরী</span> — Sylhet</span>
-      <span>Non-serious message filter koren, serious lead paben.</span>
-      <span>৳8,000 one-time · 24 ghontay live</span>
+      <span><strong>Prohori</strong> প্রহরী — Sylhet</span>
+      <span data-i18n="footer.tagline">Non-serious message filter koren, serious lead paben.</span>
+      <span><a href="labs.html" data-i18n="footer.labsLink">Live demo — Labs</a> · <span data-i18n="footer.price">৳8,000 one-time · 24 ghontay live</span></span>
     </div>
   </footer>
 
   <script src="config.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
