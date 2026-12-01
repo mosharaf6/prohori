@@ -1,11 +1,14 @@
-/* Prohori v2 — app.js
+/* Prohori v3 — app.js
    1. Bengali/English toggle (default bn, remembered in localStorage,
       same page, no reload, no flags).
-   2. One generic 3-step filter engine used by BOTH filters, on the
-      home page (real) and on /labs (demo mode).
-   3. Rule-based verdicts — never a hidden score, never a dead end.
-   No external requests. No tracking. No auto-send: wa.me only
-   pre-fills; the visitor always taps Send in WhatsApp. */
+   2. Tabbed demo: ONE filter at a time ([Study Abroad] | [Dental]),
+      on the home page (real) and on /labs (demo mode).
+   3. One-question-per-screen stepper: big tap targets (48px+),
+      auto-advance on single-select tap, "Back" link, progress
+      "Step X of 6" / "ধাপ X / ৬". Contact (name + WhatsApp) LAST.
+   4. Rule-based verdicts — never a hidden score, never a dead end.
+   No auto-send: wa.me only pre-fills; the visitor always taps Send
+   in WhatsApp. No external requests except the Bengali webfont. */
 
 (function () {
   "use strict";
@@ -20,6 +23,11 @@
   try { lang = localStorage.getItem(LANG_KEY) || "bn"; } catch (e) { lang = "bn"; }
   if (!I18N[lang]) lang = "bn";
 
+  var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+  function num(n) {
+    var s = String(n);
+    return lang === "bn" ? s.replace(/\d/g, function (d) { return BN_DIGITS[+d]; }) : s;
+  }
   function t(path) {
     var parts = path.split("."), node = I18N[lang];
     for (var i = 0; i < parts.length; i++) { node = node && node[parts[i]]; }
@@ -37,13 +45,13 @@
   }
 
   /* ---------- Static strings + lists ---------- */
+  function cardEl(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function renderList(id, items, make) {
     var el = document.getElementById(id);
     if (!el || !items) return;
     el.innerHTML = "";
     items.forEach(function (item, i) { el.appendChild(make(item, i)); });
   }
-  function cardEl(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
 
   function applyStatic() {
     document.documentElement.lang = lang;
@@ -59,9 +67,6 @@
     document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
       el.innerHTML = t(el.getAttribute("data-i18n-html"));
     });
-    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
-      el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph")));
-    });
     document.querySelectorAll(".lang-toggle button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
@@ -74,7 +79,7 @@
     });
     renderList("how-steps", dict("how.steps"), function (s, i) {
       var d = cardEl("div", "card");
-      var n = cardEl("div", "step-num"); n.textContent = String(i + 1); d.appendChild(n);
+      var n = cardEl("div", "step-num"); n.textContent = num(i + 1); d.appendChild(n);
       var h = cardEl("h3"); h.textContent = s.t; d.appendChild(h);
       var p = cardEl("p"); p.textContent = s.d; d.appendChild(p);
       return d;
@@ -86,7 +91,6 @@
       var sp = cardEl("span"); sp.textContent = s; return sp;
     });
 
-    // WhatsApp buttons (header / hero / pricing / contact).
     document.querySelectorAll("[data-wa]").forEach(function (el) {
       var link = waLink(el.getAttribute("data-wa-message") || "");
       if (link) { el.setAttribute("href", link); el.removeAttribute("aria-disabled"); }
@@ -95,14 +99,8 @@
     if (waLine) waLine.textContent = cfg.whatsappDisplay || "";
   }
 
-  /* ---------- Filter engine ---------- */
-  function optLabel(q, v) {
-    var opts = visibleOptions(q);
-    for (var i = 0; i < opts.length; i++) if (opts[i].v === v) return opts[i].t;
-    return v;
-  }
+  /* ---------- Filter engine (v3: screens, one question at a time) ---------- */
   function visibleOptions(q, answers) {
-    answers = answers || {};
     if (q.branchBy) {
       var key = answers[q.branchBy];
       var byLevel = q.optionsByLevel || {};
@@ -117,107 +115,202 @@
     if (q.showIf.not !== undefined) return got !== undefined && got !== q.showIf.not;
     return true;
   }
+  function findQuestion(type, qid) {
+    var screens = dict(type + ".screens") || [];
+    for (var s = 0; s < screens.length; s++) {
+      var qs = screens[s].questions || [];
+      for (var i = 0; i < qs.length; i++) if (qs[i].id === qid) return qs[i];
+    }
+    return null;
+  }
+  function optLabel(type, qid, v) {
+    var q = findQuestion(type, qid);
+    if (!q) return v;
+    var opts = visibleOptions(q, {});
+    // Branching options need the real answers; fall back to scanning all levels.
+    if (q.branchBy) {
+      var all = q.optionsByLevel || {};
+      var keys = Object.keys(all);
+      for (var k = 0; k < keys.length; k++) {
+        var list = all[keys[k]];
+        for (var j = 0; j < list.length; j++) if (list[j].v === v) return list[j].t;
+      }
+      return v;
+    }
+    for (var i = 0; i < opts.length; i++) if (opts[i].v === v) return opts[i].t;
+    return v;
+  }
 
   function createFilter(opts) {
     var type = opts.type; // "study" | "dental"
     var mount = document.getElementById(opts.mount);
     if (!mount) return null;
     var demo = !!opts.demo;
-    var state = { step: 0, answers: {}, name: "", wa: "", optin: false, done: false };
+    var state = { screen: 0, q: 0, answers: {}, name: "", wa: "", optin: false, done: false, advancing: false };
     var samples = {
-      study: { level: "masters", destination: "uk", subject: "business", academic: "cgpa30", english: "ielts60", gap: "1to2", gapWhat: "workRelevant", budget: "30to45", funding: "held28", intake: "sep2027", refusal: "no", name: "Sample — Rafi", wa: "01700000000" },
-      dental: { patient: "new", treatment: "rootcanal", urgency: "fewDays", days: ["sat", "mon"], time: "evening", area: "zindabazar", prevTreatment: "no", lastVisit: "1to2", budget: "10to25k", estimate: "yes", payment: "bkash", name: "Sample — Rafi", wa: "01700000000" },
+      study: { destination: "uk", level: "masters", academic: "cgpa30", gap: "1to2", gapWhat: "workRelevant", english: "ielts60", budget: "30to45", funding: "held28", name: "নমুনা — রাফি", wa: "01700000000" },
+      dental: { treatment: "rootcanal", urgency: "fewDays", days: ["sat", "mon"], time: "evening", area: "zindabazar", budget: "10to25k", name: "নমুনা — রাফি", wa: "01700000000" },
     };
 
-    function steps() { return dict(type + ".steps") || []; }
-    function visibleQs(stepIdx) {
-      return (steps()[stepIdx].questions || []).filter(function (q) { return questionVisible(q, state.answers); });
+    function screens() { return dict(type + ".screens") || []; }
+    function visibleQs(scr) {
+      return ((screens()[scr] || {}).questions || []).filter(function (q) { return questionVisible(q, state.answers); });
     }
-    function stepComplete(stepIdx) {
-      return visibleQs(stepIdx).every(function (q) {
-        if (q.optional) return true;
-        var a = state.answers[q.id];
-        return q.multi ? (Array.isArray(a) && a.length > 0) : (a !== undefined && a !== "");
+    function isAnswered(q) {
+      var a = state.answers[q.id];
+      if (a === undefined || a === "") return false;
+      return q.multi ? (Array.isArray(a) && a.length > 0) : true;
+    }
+    function pruneAnswers() {
+      // Drop answers that are no longer visible or no longer a valid option
+      // (e.g. level changed, so the GPA bands changed).
+      screens().forEach(function (scr) {
+        (scr.questions || []).forEach(function (q) {
+          if (!questionVisible(q, state.answers)) { delete state.answers[q.id]; return; }
+          var a = state.answers[q.id];
+          if (a === undefined) return;
+          if (q.multi) {
+            var valid = visibleOptions(q, state.answers).map(function (o) { return o.v; });
+            state.answers[q.id] = (Array.isArray(a) ? a : []).filter(function (v) { return valid.indexOf(v) !== -1; });
+            if (state.answers[q.id].length === 0) delete state.answers[q.id];
+          } else {
+            var opts = visibleOptions(q, state.answers).map(function (o) { return o.v; });
+            if (opts.indexOf(a) === -1) delete state.answers[q.id];
+          }
+        });
       });
+    }
+    function goBack() {
+      if (state.done) return;
+      if (state.q > 0) { state.q--; render(); return; }
+      if (state.screen > 0) {
+        state.screen--;
+        var qs = visibleQs(state.screen);
+        state.q = Math.max(0, qs.length - 1);
+        render();
+      }
+    }
+    function advance() {
+      if (state.advancing) return;
+      state.advancing = true;
+      setTimeout(function () {
+        state.advancing = false;
+        var qs = visibleQs(state.screen);
+        if (state.q < qs.length - 1) { state.q++; render(); return; }
+        if (state.screen < screens().length - 1) { state.screen++; state.q = 0; render(); }
+      }, 240);
     }
 
     function render() {
-      var d = dict(type);
       mount.innerHTML = "";
       if (state.done) { renderVerdict(); return; }
-      var st = steps()[state.step];
+      var scr = screens()[state.screen];
+      var d = dict(type);
+
+      // Back link (not on the very first question).
+      if (state.screen > 0 || state.q > 0) {
+        var back = cardEl("button", "back-link");
+        back.type = "button"; back.textContent = t("common.back");
+        back.addEventListener("click", goBack);
+        mount.appendChild(back);
+      }
 
       var title = cardEl("div", "filter-step-title");
-      title.textContent = st.title;
+      title.textContent = scr.title;
       mount.appendChild(title);
       var count = cardEl("div", "filter-count");
-      count.textContent = t("common.stepOf").replace("{n}", String(state.step + 1));
+      count.textContent = t("common.stepOf").replace("{n}", num(state.screen + 1)).replace("{total}", num(screens().length));
       mount.appendChild(count);
       var prog = cardEl("div", "progress");
       var bar = cardEl("div", "progress-bar");
-      bar.style.width = ((state.step + 1) / 3) * 100 + "%";
+      bar.style.width = ((state.screen + 1) / screens().length) * 100 + "%";
       prog.appendChild(bar); mount.appendChild(prog);
 
-      visibleQs(state.step).forEach(function (q) {
-        var fq = cardEl("div", "fq");
-        var lab = cardEl("div", "fq-label");
-        lab.textContent = q.label + (q.optional ? " (" + t("common.optional") + ")" : "");
-        fq.appendChild(lab);
-        if (q.hint) { var hint = cardEl("div", "fq-hint"); hint.textContent = q.hint; fq.appendChild(hint); }
-        var box = cardEl("div", "fq-options" + (visibleOptions(q, state.answers).length > 6 ? " two-col" : ""));
-        visibleOptions(q, state.answers).forEach(function (o) {
-          var b = cardEl("button", "opt");
-          b.type = "button";
-          b.textContent = o.t;
-          var sel = q.multi
-            ? (Array.isArray(state.answers[q.id]) && state.answers[q.id].indexOf(o.v) !== -1)
-            : state.answers[q.id] === o.v;
-          b.setAttribute("aria-pressed", sel ? "true" : "false");
-          b.addEventListener("click", function () {
-            if (q.multi) {
-              var arr = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
-              var ix = arr.indexOf(o.v);
-              if (ix === -1) arr.push(o.v); else arr.splice(ix, 1);
-              state.answers[q.id] = arr;
-            } else {
-              state.answers[q.id] = o.v;
-              // Answering a branching/conditional question can hide later
-              // questions in this step — drop answers that are now invisible.
-              visibleQs(state.step).forEach(function (q2) {
-                if (!questionVisible(q2, state.answers) && state.answers[q2.id] !== undefined) delete state.answers[q2.id];
-              });
-            }
-            render();
+      if (scr.contact) { renderContact(mount); return; }
+
+      var qs = visibleQs(state.screen);
+      // Answered questions in this screen collapse to summary lines.
+      for (var i = 0; i < state.q && i < qs.length; i++) {
+        (function (qi) {
+          var q0 = qs[qi];
+          if (!isAnswered(q0)) return;
+          var row = cardEl("div", "answered");
+          var txt = cardEl("span");
+          txt.textContent = q0.label + ": " + answerText(q0);
+          row.appendChild(txt);
+          var edit = cardEl("button", "answered-edit");
+          edit.type = "button"; edit.textContent = t("common.change");
+          edit.addEventListener("click", function () {
+            // Clear this and later answers in this screen, then edit it.
+            for (var j = qi; j < qs.length; j++) delete state.answers[qs[j].id];
+            state.q = qi; render();
           });
-          box.appendChild(b);
-        });
-        fq.appendChild(box);
-        mount.appendChild(fq);
-      });
-
-      if (state.step === 2) renderContact(mount);
-
-      var nav = cardEl("div", "filter-nav");
-      if (state.step > 0) {
-        var back = cardEl("button", "btn btn-ghost");
-        back.type = "button"; back.textContent = t("common.back");
-        back.addEventListener("click", function () { state.step--; render(); });
-        nav.appendChild(back);
+          row.appendChild(edit);
+          mount.appendChild(row);
+        })(i);
       }
-      var next = cardEl("button", "btn btn-primary");
-      next.type = "button";
-      next.textContent = state.step === 2 ? t("cta.waSend") : t("common.next");
-      next.disabled = !stepComplete(state.step) || (state.step === 2 && !contactValid());
-      next.addEventListener("click", function () {
-        if (state.step < 2) { state.step++; render(); }
-        else { state.done = true; render(); }
+
+      var q = qs[state.q];
+      if (!q) { advance(); return; }
+      renderQuestion(mount, q);
+    }
+
+    function answerText(q) {
+      var a = state.answers[q.id];
+      if (q.multi) {
+        return (Array.isArray(a) ? a : []).map(function (v) { return optLabel(type, q.id, v); }).join(", ");
+      }
+      return optLabel(type, q.id, a);
+    }
+
+    function renderQuestion(mountEl, q) {
+      var fq = cardEl("div", "fq");
+      var lab = cardEl("div", "fq-label");
+      lab.textContent = q.label;
+      fq.appendChild(lab);
+      if (q.hint) { var hint = cardEl("div", "fq-hint"); hint.textContent = q.hint; fq.appendChild(hint); }
+      var box = cardEl("div", "fq-options" + (q.chips ? " chips" : ""));
+      visibleOptions(q, state.answers).forEach(function (o) {
+        var b = cardEl("button", "opt");
+        b.type = "button";
+        b.textContent = o.t;
+        var sel = q.multi
+          ? (Array.isArray(state.answers[q.id]) && state.answers[q.id].indexOf(o.v) !== -1)
+          : state.answers[q.id] === o.v;
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+        b.addEventListener("click", function () {
+          if (q.multi) {
+            var arr = Array.isArray(state.answers[q.id]) ? state.answers[q.id].slice() : [];
+            var ix = arr.indexOf(o.v);
+            if (ix === -1) arr.push(o.v); else arr.splice(ix, 1);
+            state.answers[q.id] = arr;
+            render();
+            return;
+          }
+          state.answers[q.id] = o.v;
+          pruneAnswers();
+          // Re-render immediately so the pressed state shows, then advance.
+          render();
+          advance();
+        });
+        box.appendChild(b);
       });
-      nav.appendChild(next);
-      mount.appendChild(nav);
+      fq.appendChild(box);
+      mountEl.appendChild(fq);
+
+      // Multi-select questions need a Continue button (no auto-advance).
+      if (q.multi) {
+        var nav = cardEl("div", "filter-nav");
+        var cont = cardEl("button", "btn btn-primary btn-block");
+        cont.type = "button"; cont.textContent = t("common.continue");
+        cont.disabled = !isAnswered(q);
+        cont.addEventListener("click", function () { advance(); });
+        nav.appendChild(cont);
+        mountEl.appendChild(nav);
+      }
     }
 
     function renderContact(mountEl) {
-      var d = dict(type);
       var nameF = cardEl("div", "field");
       var nl = cardEl("label"); nl.textContent = t("common.nameLabel"); nameF.appendChild(nl);
       var ni = document.createElement("input");
@@ -242,15 +335,21 @@
       chk.appendChild(document.createTextNode(t("common.optin")));
       mountEl.appendChild(chk);
 
+      var nav = cardEl("div", "filter-nav");
+      var see = cardEl("button", "btn btn-primary btn-block");
+      see.type = "button"; see.textContent = t("cta.waSend");
+      see.disabled = !contactValid();
+      see.addEventListener("click", function () { state.done = true; render(); });
+      nav.appendChild(see);
+      mountEl.appendChild(nav);
+
       function refreshNext() {
-        var btn = mountEl.querySelector(".filter-nav .btn-primary");
-        if (btn) btn.disabled = !stepComplete(2) || !contactValid();
+        see.disabled = !contactValid();
         var digits = (state.wa || "").replace(/\D/g, "");
         var bad = state.wa && digits.length < 10;
         err.style.display = bad ? "" : "none";
         if (bad) err.textContent = t("common.required");
       }
-      mountEl._refreshNext = refreshNext;
     }
     function contactValid() {
       var digits = (state.wa || "").replace(/\D/g, "");
@@ -290,8 +389,6 @@
       var destLow = (cfg.destinationBudgetLakh || {})[a.destination];
       if (a.budget === "unsure") { if (fundStatus === "pass") { fundStatus = "soft"; fundReason = R.fundsSoft; } }
       else if (destLow && bandUpper !== null && bandUpper < destLow[0]) { fundStatus = "hard"; fundReason = R.fundsHard; }
-      // Otherwise the chosen band overlaps the destination's typical
-      // first-year range, so the budget side passes (held-28-days still rules).
       funds = fundStatus; fReason = fundReason;
 
       var worst = "pass";
@@ -306,7 +403,6 @@
     }
 
     function verdictDental(a) {
-      var V = dict("dental.verdicts");
       var mins = cfg.dentalMinimumBdt || {};
       var bandUpper = { under3k: 3000, "3to10k": 10000, "10to25k": 25000, "25to60k": 60000, "60plus": 999999, unsure: null }[a.budget];
       var min = mins[a.treatment] || 0;
@@ -315,33 +411,25 @@
       var key = "qualified";
       if (a.urgency === "today" && a.painLevel === "high") key = "urgent";
       else if (below) key = "alternative";
-      else if (a.budget === "unsure" || a.payment === "unsure") key = "needsMore";
+      else if (a.budget === "unsure") key = "needsMore";
+      var dayLabels = (a.days || []).map(function (dv) { return optLabel(type, "days", dv); }).join(", ");
       var areas = [
-        { name: optLabel({ options: (dict("dental.steps")[0].questions[1]).options }, a.treatment), status: "pass", reason: "" },
-        { name: (a.days || []).map(function (dv) { return optLabel({ options: (dict("dental.steps")[1].questions[0]).options }, dv); }).join(", ") + " · " + optLabel({ options: (dict("dental.steps")[1].questions[1]).options }, a.time), status: "pass", reason: "" },
-        { name: optLabel({ options: (dict("dental.steps")[2].questions[0]).options }, a.budget), status: below ? "hard" : "pass", reason: below && alt ? optLabel({ options: (dict("dental.steps")[0].questions[1]).options }, alt) : "" },
+        { name: optLabel(type, "treatment", a.treatment), status: "pass", reason: "" },
+        { name: dayLabels + " · " + optLabel(type, "time", a.time), status: "pass", reason: "" },
+        { name: optLabel(type, "budget", a.budget), status: below ? "hard" : "pass", reason: below && alt ? optLabel(type, "treatment", alt) : "" },
       ];
       return { key: key, areas: areas, alternative: below ? alt : null };
     }
 
     function shortSummary(a, v) {
       if (type === "study") {
-        var q = function (step, qi, id) {
-          var qs = dict("study.steps")[step].questions[qi];
-          return optLabel(qs, a[id]);
-        };
-        return "Prohori — Study Abroad | " + q(0, 1, "destination") + " · " + q(0, 0, "level")
-          + " | " + q(1, 1, "english") + " | " + q(1, 5, "funding")
-          + " | " + q(1, 4, "budget") + " | " + dict("study.verdicts")[v.key].title;
+        return "Prohori — Study Abroad | " + optLabel(type, "destination", a.destination) + " · " + optLabel(type, "level", a.level)
+          + " | " + optLabel(type, "english", a.english) + " | " + optLabel(type, "funding", a.funding)
+          + " | " + optLabel(type, "budget", a.budget) + " | " + dict("study.verdicts")[v.key].title;
       }
-      var dq = function (step, qi, id) {
-        var qs = dict("dental.steps")[step].questions[qi];
-        return optLabel(qs, a[id]);
-      };
-      var dayQs = dict("dental.steps")[1].questions[0];
-      var dayLabels = (a.days || []).slice(0, 2).map(function (dv) { return optLabel(dayQs, dv); }).join(", ");
-      return "Prohori — Dental | " + dq(0, 1, "treatment") + " | " + dq(0, 2, "urgency")
-        + " | " + dayLabels + " " + dq(1, 1, "time") + " | " + dq(2, 0, "budget") + " | " + dict("dental.verdicts")[v.key].title;
+      var dayLabels = (a.days || []).slice(0, 2).map(function (dv) { return optLabel(type, "days", dv); }).join(", ");
+      return "Prohori — Dental | " + optLabel(type, "treatment", a.treatment) + " | " + optLabel(type, "urgency", a.urgency)
+        + " | " + dayLabels + " " + optLabel(type, "time", a.time) + " | " + optLabel(type, "budget", a.budget) + " | " + dict("dental.verdicts")[v.key].title;
     }
 
     function renderVerdict() {
@@ -356,7 +444,6 @@
       v.areas.forEach(function (ar) {
         var li = cardEl("li");
         var mark = ar.status === "pass" ? "✓ " : ar.status === "soft" ? "◐ " : "✕ ";
-        li.innerHTML = "";
         var st = cardEl("strong"); st.textContent = mark + ar.name + (ar.reason ? " — " : "");
         li.appendChild(st);
         li.appendChild(document.createTextNode(ar.reason || ""));
@@ -368,8 +455,7 @@
       }
       if (type === "dental" && v.alternative) {
         var alt = cardEl("p");
-        alt.textContent = dict("dental.verdicts").alternative.title + " — " +
-          optLabel({ options: (dict("dental.steps")[0].questions[1]).options }, v.alternative);
+        alt.textContent = dict("dental.verdicts").alternative.title + " — " + optLabel(type, "treatment", v.alternative);
         box.appendChild(alt);
       }
       var next = cardEl("p"); next.textContent = V.next; box.appendChild(next);
@@ -384,7 +470,7 @@
       if (demo) {
         var note = cardEl("p", "notice"); note.textContent = t("common.demoWaNote"); box.appendChild(note);
         var home = cardEl("a", "btn btn-primary");
-        home.href = type === "study" ? "index.html#filter-study" : "index.html#filter-dental";
+        home.href = "index.html#demo";
         home.textContent = t("common.useReal"); actions.appendChild(home);
       } else {
         var send = cardEl("a", "btn btn-primary");
@@ -396,7 +482,7 @@
       var again = cardEl("button", "btn btn-ghost");
       again.type = "button"; again.textContent = t("common.startOver");
       again.addEventListener("click", function () {
-        state = { step: 0, answers: {}, name: "", wa: "", optin: false, done: false };
+        state = { screen: 0, q: 0, answers: {}, name: "", wa: "", optin: false, done: false, advancing: false };
         render();
       });
       actions.appendChild(again);
@@ -419,7 +505,7 @@
         state.answers = {};
         Object.keys(s).forEach(function (k) { if (k !== "name" && k !== "wa") state.answers[k] = s[k]; });
         state.name = s.name; state.wa = s.wa; state.optin = true;
-        state.step = 2; state.done = true;
+        state.done = true;
         render();
       });
     }
@@ -427,7 +513,7 @@
       var row = document.querySelector('[data-reset="' + type + '"]');
       if (!row) return;
       row.addEventListener("click", function () {
-        state = { step: 0, answers: {}, name: "", wa: "", optin: false, done: false };
+        state = { screen: 0, q: 0, answers: {}, name: "", wa: "", optin: false, done: false, advancing: false };
         render();
       });
     }
@@ -438,10 +524,27 @@
     return { rerender: render, setLang: function () { render(); } };
   }
 
+  /* ---------- Demo tabs: one filter at a time ---------- */
+  function setupTabs() {
+    document.querySelectorAll("[data-demo-tabs]").forEach(function (group) {
+      var buttons = group.querySelectorAll("[data-demo-tab]");
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var active = btn.getAttribute("data-demo-tab");
+          buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          document.querySelectorAll("[data-demo-panel]").forEach(function (panel) {
+            panel.hidden = panel.getAttribute("data-demo-panel") !== active;
+          });
+        });
+      });
+    });
+  }
+
   /* ---------- Boot ---------- */
   var filters = [];
   function boot() {
     applyStatic();
+    setupTabs();
     if (document.getElementById("filter-study")) filters.push(createFilter({ type: "study", mount: "filter-study" }));
     if (document.getElementById("filter-dental")) filters.push(createFilter({ type: "dental", mount: "filter-dental" }));
     if (document.getElementById("lab-study")) filters.push(createFilter({ type: "study", mount: "lab-study", demo: true }));
