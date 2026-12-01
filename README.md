@@ -1,4 +1,4 @@
-# Prohori — প্রহরী (v2)
+# Prohori — প্রহরী (v3)
 
 Fast, mobile-first **Instant Eligibility / Cost Filter** for Sylhet
 study-abroad / IELTS agencies and private dental clinics.
@@ -11,19 +11,20 @@ no URL flag or script can send as the visitor. Unofficial automation risks
 a ban of the number — not used.)
 
 - Owner: Mosharaf (Mo), SUST Mechanical Engineering graduate, Sylhet.
-  Founder, Delta Vix.
 - Offer: **৳8,000 one-time flat** — ৳3,000 advance + ৳5,000 after 24-hour
   live delivery. Full ৳3,000 refund if not live with the owner's logo in 24 hours.
-- No monthly SaaS fee. No build step. No framework. System fonts only,
-  so it loads fast on a basic phone.
+- No monthly SaaS fee. No build step. No framework. Bengali font (Hind Siliguri / Noto Sans Bengali) via Google Fonts with system-font fallback, so it loads fast on a basic phone.
 
 ## Intended live URL
 
-`prohori.vercel.app` — clean name, exactly **prohori**. (Note: checked
-2026-12-01, that subdomain currently serves someone else's "Server is
-running.." page, so the live v1 URL is
-`prohori-parvez-mosharafs-projects.vercel.app`. A truly clean domain needs
-a bought custom domain.)
+`prohorilabs.vercel.app` — clean name, no team suffix. (Note: checked
+2026-12-01, `prohori.vercel.app` is taken by someone else — it serves
+their "Server is running.." page — while `prohorilabs.vercel.app`
+returns Vercel 404 `DEPLOYMENT_NOT_FOUND`, i.e. unclaimed. The /labs
+page will be at `prohorilabs.vercel.app/labs.html`. The repo/project
+code name stays exactly **prohori**; only the intended live URL
+changes. The live v1/v2 URL until then is
+`prohori-parvez-mosharafs-projects.vercel.app`.)
 
 This folder is the local build only. It has **not** been deployed or
 pushed to GitHub yet.
