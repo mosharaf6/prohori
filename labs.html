@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prohori Labs — Live demo filter</title>
+  <meta name="description" content="Prohori Labs — the real study-abroad and dental filters, runnable in your browser with sample data. No sign-up, nothing is sent.">
+  <meta property="og:title" content="Prohori Labs — Live demo filters">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="lang-bn">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Prohori — home">
+        <img class="brand-mark" src="assets/logo-mark.png" alt="Prohori logo — shield with P">
+        <span class="brand-name">Prohori <span class="bn">প্রহরী</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="index.html#pricing" data-i18n="nav.pricing">Daam</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language / Bhasha">
+        <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <a class="btn btn-dark btn-small" data-wa href="index.html#filters"><span data-i18n="cta.check">Ami ki joggo? Check koren</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="demo-badge">DEMO</span>
+        <h1 data-i18n="labs.title">Try kore dekhen — ashol filter, sample data diye.</h1>
+        <p class="lead" data-i18n="labs.lead">Nicher duto filter-i ashol kaj kore. Sample profile diye ek tap-e verdict dekhte paren. Kono sign-up nai, kichu pathano hoy na.</p>
+        <p class="hero-note" data-i18n="common.demoNote">DEMO — sample data. Apnar uttor ekhane pathano hoy na.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+
+        <div class="lab-card">
+          <span class="demo-badge">DEMO</span>
+          <h2 data-i18n="labs.studyCard">Study-abroad filter — live demo</h2>
+          <div class="lab-actions">
+            <button class="btn btn-dark btn-small" type="button" data-sample="study"><span data-i18n="common.sample">Sample profile diye try koren</span></button>
+            <button class="btn btn-ghost btn-small" type="button" data-reset="study"><span data-i18n="common.reset">Reset koren</span></button>
+          </div>
+          <div class="filter" id="lab-study"></div>
+          <p style="margin-top:14px;"><a href="index.html#filter-study" data-i18n="labs.backHome">Home page-e ashol filter use koren</a></p>
+        </div>
+
+        <div class="lab-card">
+          <span class="demo-badge">DEMO</span>
+          <h2 data-i18n="labs.dentalCard">Dental filter — live demo</h2>
+          <div class="lab-actions">
+            <button class="btn btn-dark btn-small" type="button" data-sample="dental"><span data-i18n="common.sample">Sample profile diye try koren</span></button>
+            <button class="btn btn-ghost btn-small" type="button" data-reset="dental"><span data-i18n="common.reset">Reset koren</span></button>
+          </div>
+          <div class="urgent-banner" data-i18n="dental.urgentBanner">Daan-te betha, fula, rokto, ba daant bhenge gele — form-er reply-er jonno opekkha korben na. Ekhoni WhatsApp-e call/message koren.</div>
+          <div class="filter" id="lab-dental"></div>
+          <p style="margin-top:14px;"><a href="index.html#filter-dental" data-i18n="labs.backHome">Home page-e ashol filter use koren</a></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>Prohori</strong> প্রহরী — Sylhet</span>
+      <span data-i18n="footer.tagline">Non-serious message filter koren, serious lead paben.</span>
+      <span><a href="index.html" data-i18n="footer.homeLink">Home</a> · <span data-i18n="footer.price">৳8,000 one-time · 24 ghontay live</span></span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
