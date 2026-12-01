@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prohori Labs — Live demo filter</title>
-  <meta name="description" content="Prohori Labs — the real study-abroad and dental filters, runnable in your browser with sample data. No sign-up, nothing is sent.">
+  <title>প্রহরী ল্যাব — লাইভ ডেমো ফিল্টার</title>
+  <meta name="description" content="প্রহরী ল্যাব — আসল স্টাডি অ্যাব্রড ও ডেন্টাল ফিল্টার, নমুনা তথ্য দিয়ে ব্রাউজারেই চালানো যায়। কোনো সাইন-আপ নেই, কিছু পাঠানো হয় না।">
   <meta property="og:title" content="Prohori Labs — Live demo filters">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="lang-bn">
@@ -19,14 +22,14 @@
         <span class="brand-name">Prohori <span class="bn">প্রহরী</span></span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="index.html" data-i18n="nav.home">Home</a>
-        <a href="index.html#pricing" data-i18n="nav.pricing">Daam</a>
+        <a href="index.html" data-i18n="nav.home">হোম</a>
+        <a href="index.html#pricing" data-i18n="nav.pricing">মূল্য</a>
       </nav>
-      <div class="lang-toggle" role="group" aria-label="Language / Bhasha">
+      <div class="lang-toggle" role="group" aria-label="Language / ভাষা">
         <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
         <button type="button" data-lang="en" aria-pressed="false">English</button>
       </div>
-      <a class="btn btn-dark btn-small" data-wa href="index.html#filters"><span data-i18n="cta.check">Ami ki joggo? Check koren</span></a>
+      <a class="btn btn-dark btn-small header-demo" href="index.html#demo"><span data-i18n="cta.demo">লাইভ ডেমো দেখুন</span></a>
     </div>
   </header>
 
@@ -34,36 +37,45 @@
     <section class="hero">
       <div class="wrap">
         <span class="demo-badge">DEMO</span>
-        <h1 data-i18n="labs.title">Try kore dekhen — ashol filter, sample data diye.</h1>
-        <p class="lead" data-i18n="labs.lead">Nicher duto filter-i ashol kaj kore. Sample profile diye ek tap-e verdict dekhte paren. Kono sign-up nai, kichu pathano hoy na.</p>
-        <p class="hero-note" data-i18n="common.demoNote">DEMO — sample data. Apnar uttor ekhane pathano hoy na.</p>
+        <h1 data-i18n="labs.title">চেষ্টা করে দেখুন — আসল ফিল্টার, নমুনা তথ্য দিয়ে।</h1>
+        <p class="lead" data-i18n="labs.lead">নিচের ফিল্টার দুটি আসলেই কাজ করে। নমুনা প্রোফাইল দিয়ে এক ট্যাপে ফলাফল দেখতে পারেন। কোনো সাইন-আপ নেই, কিছু পাঠানো হয় না।</p>
+        <p class="hero-note" data-i18n="common.demoNote">ডেমো — নমুনা তথ্য। আপনার উত্তর এখানে পাঠানো হয় না।</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
 
-        <div class="lab-card">
-          <span class="demo-badge">DEMO</span>
-          <h2 data-i18n="labs.studyCard">Study-abroad filter — live demo</h2>
-          <div class="lab-actions">
-            <button class="btn btn-dark btn-small" type="button" data-sample="study"><span data-i18n="common.sample">Sample profile diye try koren</span></button>
-            <button class="btn btn-ghost btn-small" type="button" data-reset="study"><span data-i18n="common.reset">Reset koren</span></button>
-          </div>
-          <div class="filter" id="lab-study"></div>
-          <p style="margin-top:14px;"><a href="index.html#filter-study" data-i18n="labs.backHome">Home page-e ashol filter use koren</a></p>
+        <div class="demo-tabs" data-demo-tabs role="group" aria-label="Demo filters">
+          <button type="button" class="demo-tab" data-demo-tab="study" aria-pressed="true"><span data-i18n="demoIntro.studyTab">স্টাডি অ্যাব্রড ডেমো</span></button>
+          <button type="button" class="demo-tab" data-demo-tab="dental" aria-pressed="false"><span data-i18n="demoIntro.dentalTab">ডেন্টাল ক্লিনিক ডেমো</span></button>
         </div>
 
-        <div class="lab-card">
-          <span class="demo-badge">DEMO</span>
-          <h2 data-i18n="labs.dentalCard">Dental filter — live demo</h2>
-          <div class="lab-actions">
-            <button class="btn btn-dark btn-small" type="button" data-sample="dental"><span data-i18n="common.sample">Sample profile diye try koren</span></button>
-            <button class="btn btn-ghost btn-small" type="button" data-reset="dental"><span data-i18n="common.reset">Reset koren</span></button>
+        <div class="tab-panel" data-demo-panel="study">
+          <div class="lab-card">
+            <span class="demo-badge">DEMO</span>
+            <h2 data-i18n="labs.studyCard">স্টাডি অ্যাব্রড ফিল্টার — লাইভ ডেমো</h2>
+            <div class="lab-actions">
+              <button class="btn btn-dark btn-small" type="button" data-sample="study"><span data-i18n="common.sample">নমুনা প্রোফাইল দিয়ে চেষ্টা করুন</span></button>
+              <button class="btn btn-ghost btn-small" type="button" data-reset="study"><span data-i18n="common.reset">আবার শুরু করুন</span></button>
+            </div>
+            <div class="filter" id="lab-study"></div>
+            <p style="margin-top:14px;"><a href="index.html#demo" data-i18n="labs.backHome">হোম পেজে আসল ফিল্টার ব্যবহার করুন</a></p>
           </div>
-          <div class="urgent-banner" data-i18n="dental.urgentBanner">Daan-te betha, fula, rokto, ba daant bhenge gele — form-er reply-er jonno opekkha korben na. Ekhoni WhatsApp-e call/message koren.</div>
-          <div class="filter" id="lab-dental"></div>
-          <p style="margin-top:14px;"><a href="index.html#filter-dental" data-i18n="labs.backHome">Home page-e ashol filter use koren</a></p>
+        </div>
+
+        <div class="tab-panel" data-demo-panel="dental" hidden>
+          <div class="lab-card">
+            <span class="demo-badge">DEMO</span>
+            <h2 data-i18n="labs.dentalCard">ডেন্টাল ফিল্টার — লাইভ ডেমো</h2>
+            <div class="lab-actions">
+              <button class="btn btn-dark btn-small" type="button" data-sample="dental"><span data-i18n="common.sample">নমুনা প্রোফাইল দিয়ে চেষ্টা করুন</span></button>
+              <button class="btn btn-ghost btn-small" type="button" data-reset="dental"><span data-i18n="common.reset">আবার শুরু করুন</span></button>
+            </div>
+            <div class="urgent-banner" data-i18n="dental.urgentBanner">দাঁতে ব্যথা, ফোলা, রক্ত, বা দাঁত ভেঙে গেলে — ফর্মের উত্তরের জন্য অপেক্ষা করবেন না। এখনই WhatsApp-এ কল / মেসেজ করুন।</div>
+            <div class="filter" id="lab-dental"></div>
+            <p style="margin-top:14px;"><a href="index.html#demo" data-i18n="labs.backHome">হোম পেজে আসল ফিল্টার ব্যবহার করুন</a></p>
+          </div>
         </div>
 
       </div>
@@ -73,8 +85,8 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <span><strong>Prohori</strong> প্রহরী — Sylhet</span>
-      <span data-i18n="footer.tagline">Non-serious message filter koren, serious lead paben.</span>
-      <span><a href="index.html" data-i18n="footer.homeLink">Home</a> · <span data-i18n="footer.price">৳8,000 one-time · 24 ghontay live</span></span>
+      <span data-i18n="footer.tagline">অপ্রয়োজনীয় মেসেজ ফিল্টার করুন, সিরিয়াস লিড পান।</span>
+      <span><a href="index.html" data-i18n="footer.homeLink">হোম</a> · <span data-i18n="footer.price">৳৮,০০০ এককালীন · ২৪ ঘণ্টায় লাইভ</span></span>
     </div>
   </footer>
 
